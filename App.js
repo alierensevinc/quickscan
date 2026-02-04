@@ -14,6 +14,8 @@ import './src/i18n';
 import { QueryProvider } from '@context/QueryProvider';
 import { ThemeProvider, useTheme } from '@context/ThemeContext';
 import HomeScreen from '@screens/HomeScreen';
+import OnboardingScreen from './src/screens/OnboardingScreen';
+import { isOnboardingCompleted } from './src/utils/storage';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,8 +27,24 @@ function ThemedStatusBar() {
 }
 
 function RootStack() {
+  const [initialRoute, setInitialRoute] = useState(null);
+
+  useEffect(() => {
+    const checkOnboarding = () => {
+      const completed = isOnboardingCompleted();
+      setInitialRoute(completed ? 'Home' : 'Onboarding');
+    };
+    checkOnboarding();
+  }, []);
+
+  if (!initialRoute) return null; // Or a splash screen
+
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      initialRouteName={initialRoute}
+    >
+      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
       <Stack.Screen name="Home" component={HomeScreen} />
     </Stack.Navigator>
   );

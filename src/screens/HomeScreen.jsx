@@ -1,56 +1,265 @@
-import React, { useMemo, useRef } from 'react';
-import { View, Text } from 'react-native';
+import React, {
+  useMemo,
+  useRef,
+  useState,
+  useEffect,
+  useCallback,
+} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Button,
+  ActionSheetIOS,
+  Share,
+  Linking,
+  Alert,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
+import Clipboard from '@react-native-clipboard/clipboard';
+import Toast from 'react-native-toast-message';
+
 import ListItem from '../components/ListItem';
+import EmptyState from '../components/EmptyState';
 import Header from '../components/Header';
+import ScanResultModal from '../components/ScanResultModal'; // Import
 import { useTheme } from '../context/ThemeContext';
+import {
+  addScannedCode,
+  getScannedCodes,
+  deleteScannedCode,
+} from '../utils/storage';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
+  const [permission, requestPermission] = useCameraPermissions();
+  const [scannedData, setScannedData] = useState([]);
+  const [isScanning, setIsScanning] = useState(true);
+
+  // Modal State
+  const [modalVisible, setModalVisible] = useState(false);
+  const [currentScan, setCurrentScan] = useState('');
 
   // Ref
   const bottomSheetRef = useRef(null);
+  const isLocked = useRef(false); // Lock for debounce
 
   // Variables
-  const snapPoints = useMemo(() => ['20%', '50%'], []);
+  const snapPoints = useMemo(() => ['25%', '50%'], []);
+
+  // Load data on mount
+  useEffect(() => {
+    setScannedData(getScannedCodes());
+  }, []);
+
+  // Handle Scanning
+  const handleBarcodeScanned = useCallback(({ data }) => {
+    // Check ref immediately for synchronous blocking
+    if (isLocked.current) return;
+    isLocked.current = true; // Lock immediately
+
+    setIsScanning(false); // Update UI state
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+    // Save to storage
+    const updatedList = addScannedCode(data);
+    setScannedData(updatedList);
+
+    // Set current scan and open modal
+    setCurrentScan(data);
+    setModalVisible(true);
+
+    // Snap sheet to show the new scan (optional, maybe not needed if modal covers it)
+    bottomSheetRef.current?.snapToIndex(1);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setModalVisible(false);
+    // Resume scanning after a short delay
+    setTimeout(() => {
+      setIsScanning(true);
+      isLocked.current = false; // Unlock
+    }, 1000);
+  }, []);
+
+  const handleItemPress = useCallback((item) => {
+    const options = ['Open', 'Share', 'Copy', 'Delete', 'Cancel'];
+    const destructiveButtonIndex = 3; // Delete
+    const cancelButtonIndex = 4;
+
+    ActionSheetIOS.showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        destructiveButtonIndex,
+        title: 'Actions',
+        message: item.data,
+      },
+      async (buttonIndex) => {
+        if (buttonIndex === 0) {
+          // Open
+          try {
+            const supported = await Linking.canOpenURL(item.data);
+            if (supported) {
+              await Linking.openURL(item.data);
+            } else {
+              Toast.show({
+                type: 'error',
+                text1: 'Cannot open this link',
+              });
+            }
+          } catch (error) {
+            // Checking if it's a valid URL string first
+            if (item.data.startsWith('http')) {
+              Toast.show({
+                type: 'error',
+                text1: 'Error opening link',
+              });
+            } else {
+              // Search on google if not a link
+              Linking.openURL(
+                `https://www.google.com/search?q=${encodeURIComponent(item.data)}`
+              );
+            }
+          }
+        } else if (buttonIndex === 1) {
+          // Share
+          try {
+            await Share.share({
+              message: item.data,
+            });
+          } catch (error) {
+            console.error(error);
+          }
+        } else if (buttonIndex === 2) {
+          // Copy
+          Clipboard.setString(item.data);
+          Toast.show({
+            type: 'success',
+            text1: 'Copied to Clipboard',
+          });
+        } else if (buttonIndex === 3) {
+          // Delete
+          const updated = deleteScannedCode(item.id);
+          setScannedData(updated);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        }
+      }
+    );
+  }, []);
+
+  if (!permission) {
+    // Camera permissions are still loading.
+    return <View />;
+  }
+
+  if (!permission.granted) {
+    return (
+      <SafeAreaView
+        style={[styles.container, { backgroundColor: colors.background }]}
+      >
+        <View style={styles.permissionContainer}>
+          <Text style={[styles.message, { color: colors.text }]}>
+            We need your permission to show the camera
+          </Text>
+          <Button onPress={requestPermission} title="grant permission" />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <Header title="Home" showBack={false} />
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text
-          style={{
-            color: colors.text,
-            fontSize: 24,
-            fontWeight: 'bold',
-            marginBottom: 20,
-          }}
-        >
-          Welcome
-        </Text>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.onBackground }}>
+      <View style={styles.cameraContainer}>
+        <CameraView
+          style={styles.camera}
+          facing="back"
+          onBarcodeScanned={handleBarcodeScanned}
+        />
+        <View style={styles.overlay} pointerEvents="none">
+          <View style={styles.scanFrame} />
+        </View>
       </View>
 
       <BottomSheet ref={bottomSheetRef} index={0} snapPoints={snapPoints}>
         <BottomSheetFlatList
-          data={[
-            { id: '1', title: 'Profile', icon: 'person-outline' },
-            { id: '2', title: 'Settings', icon: 'settings-outline' },
-            { id: '3', title: 'Share', icon: 'share-social-outline' },
-            { id: '4', title: 'Help', icon: 'help-circle-outline' },
-          ]}
+          data={scannedData}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <ListItem
-              title={item.title}
-              left={<Ionicons name={item.icon} size={24} color={colors.text} />}
-              onPress={() => console.log('Parsed', item.title)}
+              title={item.data}
+              subtitle={new Date(item.date).toLocaleTimeString()}
+              left={
+                <Ionicons
+                  name="qr-code-outline"
+                  size={24}
+                  color={colors.text}
+                />
+              }
+              onPress={() => handleItemPress(item)}
             />
           )}
           contentContainerStyle={{ padding: 16 }}
+          ListEmptyComponent={
+            <EmptyState
+              title="No Codes Scanned"
+              description="Point the camera at a QR code to start scanning."
+              icon="qr-code-outline"
+            />
+          }
         />
       </BottomSheet>
+
+      <ScanResultModal
+        visible={modalVisible}
+        data={currentScan}
+        onClose={handleCloseModal}
+      />
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  permissionContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  message: {
+    textAlign: 'center',
+    marginBottom: 10,
+    fontSize: 16,
+  },
+  cameraContainer: {
+    height: '75%', // Restricted height as requested previously
+    width: '100%',
+    overflow: 'hidden',
+    backgroundColor: 'black',
+  },
+  camera: {
+    flex: 1,
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+  },
+  scanFrame: {
+    width: 200,
+    height: 200,
+    borderWidth: 2,
+    borderColor: 'white',
+    backgroundColor: 'transparent',
+    borderRadius: 12,
+  },
+});
