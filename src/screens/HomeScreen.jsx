@@ -49,7 +49,7 @@ export default function HomeScreen() {
   const isLocked = useRef(false); // Lock for debounce
 
   // Variables
-  const snapPoints = useMemo(() => ['25%', '50%'], []);
+  const snapPoints = useMemo(() => ['30%', '50%'], []);
 
   // Load data on mount
   useEffect(() => {
@@ -179,6 +179,9 @@ export default function HomeScreen() {
           style={styles.camera}
           facing="back"
           onBarcodeScanned={handleBarcodeScanned}
+          barcodeScannerSettings={{
+            barcodeTypes: ['qr'],
+          }}
         />
         <View style={styles.overlay} pointerEvents="none">
           <View style={styles.scanFrame} />
@@ -203,7 +206,8 @@ export default function HomeScreen() {
               onPress={() => handleItemPress(item)}
             />
           )}
-          contentContainerStyle={{ padding: 16 }}
+          style={{ flex: 1 }}
+          contentContainerStyle={{ padding: 32, minHeight: '100%' }}
           ListEmptyComponent={
             <EmptyState
               title="No Codes Scanned"
