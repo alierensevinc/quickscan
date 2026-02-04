@@ -23,7 +23,7 @@ const Stack = createNativeStackNavigator();
 
 function ThemedStatusBar() {
   const { isDark } = useTheme();
-  return <StatusBar style={isDark ? 'light' : 'dark'} />;
+  return <StatusBar style={isDark ? 'dark' : 'light'} />;
 }
 
 function RootStack() {

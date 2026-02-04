@@ -1,28 +1,34 @@
 {
   "expo": {
-    "name": "React Native Expo Template",
-    "slug": "react-native-expo-template",
+    "name": "QR Code Scanner",
+    "slug": "qr-code-scanner",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#fdfefd"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.sevincaeren.rnexpotemplate",
+      "bundleIdentifier": "com.sevincaeren.qrcodescanner",
       "config": {
         "usesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.sevincaeren.rnexpotemplate"
+      "package": "com.sevincaeren.qrcodescanner"
     },
     "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "We need access to your camera to scan QR codes and barcodes."
+        }
+      ],
       [
         "expo-build-properties",
         {
@@ -34,12 +40,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#ffffff",
-          "image": "./assets/splash-icon.png",
-          "dark": {
-            "image": "./assets/splash-icon-dark.png",
-            "backgroundColor": "#000000"
-          },
+          "backgroundColor": "##fdfefd",
+          "image": "./assets/icon.png",
           "imageWidth": 200
         }
       ],

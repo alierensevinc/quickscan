@@ -44,13 +44,51 @@ const ScanResultModal = ({ visible, data, onClose }) => {
     }
   }, [data]);
 
-  const isUrl = useMemo(() => {
+  const contentInfo = useMemo(() => {
+    if (!data) return { type: 'TEXT', display: data };
+
+    // 1. Check for WiFi
+    // Format: WIFI:S:MySSID;T:WPA;P:MyPass;;
+    if (data.startsWith('WIFI:')) {
+      const ssidMatch = data.match(/S:([^;]+)/);
+      const passMatch = data.match(/P:([^;]+)/);
+      return {
+        type: 'WIFI',
+        display: `Network: ${ssidMatch ? ssidMatch[1] : 'Unknown'}\nPassword: ${passMatch ? passMatch[1] : 'None'}`,
+        meta: {
+          ssid: ssidMatch ? ssidMatch[1] : null,
+          password: passMatch ? passMatch[1] : null,
+        },
+      };
+    }
+
+    // 2. Check for URL
+    let isUrl = false;
     try {
       new URL(data);
-      return true;
+      isUrl = true;
     } catch {
-      return data?.startsWith('http://') || data?.startsWith('https://');
+      isUrl = data?.startsWith('http://') || data?.startsWith('https://');
     }
+
+    if (isUrl) {
+      let hostname = 'URL';
+      try {
+        const urlObj = new URL(data);
+        hostname = urlObj.hostname;
+      } catch (e) {
+        // fallback extract
+        const match = data.match(/^(https?:\/\/)?([^\/]+)/);
+        if (match) hostname = match[2];
+      }
+      return {
+        type: 'URL',
+        display: data,
+        meta: { hostname },
+      };
+    }
+
+    return { type: 'TEXT', display: data };
   }, [data]);
 
   return (
@@ -74,8 +112,18 @@ const ScanResultModal = ({ visible, data, onClose }) => {
           <View
             style={[styles.content, { backgroundColor: colors.background }]}
           >
+            {contentInfo.type === 'URL' && (
+              <Text style={[styles.label, { color: colors.placeholder }]}>
+                Link to: {contentInfo.meta.hostname}
+              </Text>
+            )}
+            {contentInfo.type === 'WIFI' && (
+              <Text style={[styles.label, { color: colors.placeholder }]}>
+                WiFi Configuration
+              </Text>
+            )}
             <Text style={[styles.dataText, { color: colors.text }]}>
-              {data}
+              {contentInfo.display}
             </Text>
           </View>
 
@@ -89,13 +137,30 @@ const ScanResultModal = ({ visible, data, onClose }) => {
               />
             </View>
 
-            {isUrl && (
+            {contentInfo.type === 'URL' && (
               <View style={styles.buttonWrapper}>
                 <Button
                   title="Open"
                   onPress={handleOpenLink}
                   variant="primary"
                   icon="open-outline"
+                />
+              </View>
+            )}
+
+            {contentInfo.type === 'WIFI' && contentInfo.meta.password && (
+              <View style={styles.buttonWrapper}>
+                <Button
+                  title="Copy Pass"
+                  onPress={() => {
+                    Clipboard.setString(contentInfo.meta.password);
+                    Toast.show({
+                      type: 'success',
+                      text1: 'Password Copied',
+                    });
+                  }}
+                  variant="primary"
+                  icon="key-outline"
                 />
               </View>
             )}
@@ -150,6 +215,12 @@ const styles = StyleSheet.create({
   },
   buttonWrapper: {
     flex: 1,
+  },
+  label: {
+    fontSize: 12,
+    marginBottom: 8,
+    textAlign: 'center',
+    fontWeight: '600',
   },
 });
 

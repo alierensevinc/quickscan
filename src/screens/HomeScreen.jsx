@@ -14,6 +14,8 @@ import {
   Share,
   Linking,
   Alert,
+  AppState,
+  TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
@@ -40,6 +42,13 @@ export default function HomeScreen() {
   const [scannedData, setScannedData] = useState([]);
   const [isScanning, setIsScanning] = useState(true);
 
+  // Flash State
+  const [isFlashOn, setIsFlashOn] = useState(false);
+
+  // App State for Battery Optimization
+  const appState = useRef(AppState.currentState);
+  const [appStateVisible, setAppStateVisible] = useState(appState.current);
+
   // Modal State
   const [modalVisible, setModalVisible] = useState(false);
   const [currentScan, setCurrentScan] = useState('');
@@ -51,9 +60,29 @@ export default function HomeScreen() {
   // Variables
   const snapPoints = useMemo(() => ['30%', '50%'], []);
 
-  // Load data on mount
+  // Load data on mount & AppState Listener
   useEffect(() => {
     setScannedData(getScannedCodes());
+
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (
+        appState.current.match(/inactive|background/) &&
+        nextAppState === 'active'
+      ) {
+        // App has come to the foreground
+        setIsScanning(true);
+      } else if (nextAppState.match(/inactive|background/)) {
+        // App has gone to the background - Pause camera
+        setIsScanning(false);
+      }
+
+      appState.current = nextAppState;
+      setAppStateVisible(appState.current);
+    });
+
+    return () => {
+      subscription.remove();
+    };
   }, []);
 
   // Handle Scanning
@@ -178,13 +207,35 @@ export default function HomeScreen() {
         <CameraView
           style={styles.camera}
           facing="back"
-          onBarcodeScanned={handleBarcodeScanned}
+          onBarcodeScanned={
+            isScanning && appStateVisible === 'active'
+              ? handleBarcodeScanned
+              : undefined
+          }
+          enableTorch={isFlashOn}
           barcodeScannerSettings={{
             barcodeTypes: ['qr'],
           }}
         />
         <View style={styles.overlay} pointerEvents="none">
           <View style={styles.scanFrame} />
+        </View>
+
+        {/* Flash Button */}
+        <View style={styles.controls}>
+          <TouchableOpacity
+            style={[
+              styles.controlButton,
+              isFlashOn && styles.controlButtonActive,
+            ]}
+            onPress={() => setIsFlashOn(!isFlashOn)}
+          >
+            <Ionicons
+              name={isFlashOn ? 'flash' : 'flash-off'}
+              size={24}
+              color="white"
+            />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -265,5 +316,23 @@ const styles = StyleSheet.create({
     borderColor: 'white',
     backgroundColor: 'transparent',
     borderRadius: 12,
+  },
+  controls: {
+    position: 'absolute',
+    top: 60,
+    right: 20,
+    alignItems: 'center',
+  },
+  controlButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  controlButtonActive: {
+    backgroundColor: '#f1c40f', // Theme color or yellow/system color
   },
 });
