@@ -7,65 +7,65 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		11AD7561219CC0B2AA68758A /* Pods_QRCodeScanner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D6EEBF584E7479B65B678B9 /* Pods_QRCodeScanner.framework */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		1C54BECB136E442FAC4F721F /* Montserrat-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 17AB2C1D09F94482BF67FDBE /* Montserrat-MediumItalic.ttf */; };
-		2920D2AEFAE943BFAD174977 /* Montserrat-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 03EC31ABCC2842E7BF687DBB /* Montserrat-ExtraLight.ttf */; };
-		2C7A88A0B49E4EC893EC5947 /* Montserrat-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D4292DFAFAFC4745A03C947F /* Montserrat-SemiBold.ttf */; };
+		192EA7F3D23640AF9EA9AE5D /* Montserrat-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F21E1D81F2244869BEA57AA7 /* Montserrat-Thin.ttf */; };
+		20CFB7DA6D5940789CA5AA1C /* Montserrat-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 99E6C1DBF3C54115A501BA92 /* Montserrat-ThinItalic.ttf */; };
+		2CAEF428484D4ED78C3F3E48 /* Montserrat-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ECD30791A27445B0AFA966F7 /* Montserrat-Black.ttf */; };
+		34B8C9987B6744CF84C2B880 /* Montserrat-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B61040CE41484771933BC88C /* Montserrat-ExtraBold.ttf */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		43018C79176ACF8F51FDF2F0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE2D6BB4DE098A81B108958C /* PrivacyInfo.xcprivacy */; };
-		6004D3789E504B5BBF92A885 /* Montserrat-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 52C1D510DF9F4EF7B63DA3B6 /* Montserrat-Medium.ttf */; };
-		65E73E1B3648401CAE1D678E /* Montserrat-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 87FFEAD29F264C44A234592A /* Montserrat-ThinItalic.ttf */; };
-		6E22E6D09C4E4AC28AC570D3 /* Montserrat-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0574E54115EF4D9480AEADE5 /* Montserrat-ExtraBold.ttf */; };
-		6E968184F64941DBA2FFE312 /* Montserrat-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 40FB0F50322F4A4286AFEEA4 /* Montserrat-Regular.ttf */; };
-		70333BBBB5FA4A14A4B880EB /* Montserrat-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 24BC375B7A4244D98D38BF7A /* Montserrat-BoldItalic.ttf */; };
-		82DA4FA7B899797A7360A320 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77488F36F17AB781E0DD482D /* ExpoModulesProvider.swift */; };
-		878DBF41E2B44F1BB144A1BB /* Montserrat-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 766FD961442245EE8B3B4F7A /* Montserrat-Italic.ttf */; };
-		A2E6C58F17D941D0B04A3778 /* Montserrat-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 61835EB95B00412BA59540B1 /* Montserrat-Black.ttf */; };
-		A337F48F7AA0405E8A40581F /* Montserrat-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D4BD79BBAF344478B6796738 /* Montserrat-BlackItalic.ttf */; };
-		B622A2E1D4554697846ADFCF /* Montserrat-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 583EA26CF0F84EEF889DB49D /* Montserrat-LightItalic.ttf */; };
+		4A000463A62248E48EEC382B /* Montserrat-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 02649FCFFE0F41BE9C3F6B55 /* Montserrat-LightItalic.ttf */; };
+		4BFA798A9BB0465586E1F7BC /* Montserrat-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E0B2B709D8534A9B9CA54096 /* Montserrat-SemiBold.ttf */; };
+		4CA72BDDE0B242D8B3D40A96 /* Montserrat-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EE16AF1F7B0447292E80F30 /* Montserrat-ExtraBoldItalic.ttf */; };
+		4FACD84192D7A2FAFFB12E14 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CEC8E1B1A604F004E172B81B /* PrivacyInfo.xcprivacy */; };
+		7D33BFF98C034EB0B957F49B /* Montserrat-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC235025BD6644E5A9735617 /* Montserrat-MediumItalic.ttf */; };
+		8841DD660D8D468DB53393E9 /* Montserrat-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 41A983B96A7D438FAD802624 /* Montserrat-BlackItalic.ttf */; };
+		8CC622636FA741708A787286 /* Montserrat-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6FC3A66DA6AE4A8495FC2B5B /* Montserrat-BoldItalic.ttf */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		BF7E3BE1239743EBBCF052E5 /* Montserrat-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9C3D133A40DB43D5A094E964 /* Montserrat-Bold.ttf */; };
-		D71F4963977E4527B941B79E /* Montserrat-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2A8B5FF25A1D48A3A17994E2 /* Montserrat-ExtraLightItalic.ttf */; };
-		DF68BCC2D31243D5B6734CC8 /* Montserrat-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BAEE6E90113F460C8E122903 /* Montserrat-Thin.ttf */; };
-		E5BD0E6BE65B4AC78612EEEE /* Montserrat-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 00BDC340C59B49F9AACA0B48 /* Montserrat-ExtraBoldItalic.ttf */; };
-		E647C6FB050E42509B45B50D /* Montserrat-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A26B282290D54E6EB7EB49EB /* Montserrat-SemiBoldItalic.ttf */; };
-		E9B20AC9054D4414975AAE92 /* Montserrat-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 78A9C742DDBE4651898D1E47 /* Montserrat-Light.ttf */; };
+		C0C8E0AAB8D34A1BB590B4C9 /* Montserrat-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 876B5EAF27CF43BF9076C08A /* Montserrat-Light.ttf */; };
+		C15D0299D3264511967F7DE8 /* Montserrat-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B3E728AE63A84225A5268149 /* Montserrat-ExtraLightItalic.ttf */; };
+		D0D65588A9D94178BF55B35D /* Montserrat-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AB36965C7D814F37836BE33E /* Montserrat-Regular.ttf */; };
+		D4A229EC5CA44E838D8A089B /* Montserrat-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 681E77ED46AE414D9B146670 /* Montserrat-Italic.ttf */; };
+		D697E54464FD4434BDF647AC /* Montserrat-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DA785B1BCB3742A390523EE6 /* Montserrat-SemiBoldItalic.ttf */; };
+		E1930F59C7004FBCA216FEBB /* Montserrat-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 41CAA8AA6B4D4B25B70AEDA9 /* Montserrat-Bold.ttf */; };
+		E8C4E6F8F917412E999914BC /* Montserrat-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 158C7F36059A48548904DFB0 /* Montserrat-ExtraLight.ttf */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
+		F1699E795EA44A829D0536EB /* Montserrat-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D15DA6AD38E34783A569B74B /* Montserrat-Medium.ttf */; };
+		F6B4510345ABB17D17E4F15D /* Pods_QRCodeScanner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DAC1A3090013F89135580B95 /* Pods_QRCodeScanner.framework */; };
+		F850667427982D525389B040 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21FCB28F91F1CC93A4C6B62 /* ExpoModulesProvider.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		00BDC340C59B49F9AACA0B48 /* Montserrat-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraBoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
-		03EC31ABCC2842E7BF687DBB /* Montserrat-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraLight.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraLight.ttf"; sourceTree = "<group>"; };
-		0574E54115EF4D9480AEADE5 /* Montserrat-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraBold.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraBold.ttf"; sourceTree = "<group>"; };
+		02649FCFFE0F41BE9C3F6B55 /* Montserrat-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-LightItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-LightItalic.ttf"; sourceTree = "<group>"; };
+		0EE16AF1F7B0447292E80F30 /* Montserrat-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraBoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* QRCodeScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QRCodeScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = QRCodeScanner/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = QRCodeScanner/Info.plist; sourceTree = "<group>"; };
-		17AB2C1D09F94482BF67FDBE /* Montserrat-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-MediumItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-MediumItalic.ttf"; sourceTree = "<group>"; };
-		24BC375B7A4244D98D38BF7A /* Montserrat-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-BoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-BoldItalic.ttf"; sourceTree = "<group>"; };
-		29A2F38B739E0D11F47A23CF /* Pods-QRCodeScanner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QRCodeScanner.release.xcconfig"; path = "Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner.release.xcconfig"; sourceTree = "<group>"; };
-		2A8B5FF25A1D48A3A17994E2 /* Montserrat-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraLightItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
-		40FB0F50322F4A4286AFEEA4 /* Montserrat-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Regular.ttf"; path = "../assets/fonts/montserrat/Montserrat-Regular.ttf"; sourceTree = "<group>"; };
-		4E9A1B4FD49B3E43E4DB1978 /* Pods-QRCodeScanner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QRCodeScanner.debug.xcconfig"; path = "Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner.debug.xcconfig"; sourceTree = "<group>"; };
-		52C1D510DF9F4EF7B63DA3B6 /* Montserrat-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Medium.ttf"; path = "../assets/fonts/montserrat/Montserrat-Medium.ttf"; sourceTree = "<group>"; };
-		583EA26CF0F84EEF889DB49D /* Montserrat-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-LightItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-LightItalic.ttf"; sourceTree = "<group>"; };
-		61835EB95B00412BA59540B1 /* Montserrat-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Black.ttf"; path = "../assets/fonts/montserrat/Montserrat-Black.ttf"; sourceTree = "<group>"; };
-		766FD961442245EE8B3B4F7A /* Montserrat-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Italic.ttf"; path = "../assets/fonts/montserrat/Montserrat-Italic.ttf"; sourceTree = "<group>"; };
-		77488F36F17AB781E0DD482D /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-QRCodeScanner/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		78A9C742DDBE4651898D1E47 /* Montserrat-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Light.ttf"; path = "../assets/fonts/montserrat/Montserrat-Light.ttf"; sourceTree = "<group>"; };
-		87FFEAD29F264C44A234592A /* Montserrat-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ThinItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ThinItalic.ttf"; sourceTree = "<group>"; };
-		9C3D133A40DB43D5A094E964 /* Montserrat-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Bold.ttf"; path = "../assets/fonts/montserrat/Montserrat-Bold.ttf"; sourceTree = "<group>"; };
-		9D6EEBF584E7479B65B678B9 /* Pods_QRCodeScanner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QRCodeScanner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		A26B282290D54E6EB7EB49EB /* Montserrat-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-SemiBoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		158C7F36059A48548904DFB0 /* Montserrat-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraLight.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraLight.ttf"; sourceTree = "<group>"; };
+		41A983B96A7D438FAD802624 /* Montserrat-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-BlackItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-BlackItalic.ttf"; sourceTree = "<group>"; };
+		41CAA8AA6B4D4B25B70AEDA9 /* Montserrat-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Bold.ttf"; path = "../assets/fonts/montserrat/Montserrat-Bold.ttf"; sourceTree = "<group>"; };
+		4644E466968FB694A04695CB /* Pods-QRCodeScanner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QRCodeScanner.debug.xcconfig"; path = "Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner.debug.xcconfig"; sourceTree = "<group>"; };
+		681E77ED46AE414D9B146670 /* Montserrat-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Italic.ttf"; path = "../assets/fonts/montserrat/Montserrat-Italic.ttf"; sourceTree = "<group>"; };
+		6FC3A66DA6AE4A8495FC2B5B /* Montserrat-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-BoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-BoldItalic.ttf"; sourceTree = "<group>"; };
+		745A24795A9849169C50F358 /* Pods-QRCodeScanner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-QRCodeScanner.release.xcconfig"; path = "Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner.release.xcconfig"; sourceTree = "<group>"; };
+		876B5EAF27CF43BF9076C08A /* Montserrat-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Light.ttf"; path = "../assets/fonts/montserrat/Montserrat-Light.ttf"; sourceTree = "<group>"; };
+		99E6C1DBF3C54115A501BA92 /* Montserrat-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ThinItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ThinItalic.ttf"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = QRCodeScanner/SplashScreen.storyboard; sourceTree = "<group>"; };
-		BAEE6E90113F460C8E122903 /* Montserrat-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Thin.ttf"; path = "../assets/fonts/montserrat/Montserrat-Thin.ttf"; sourceTree = "<group>"; };
+		AB36965C7D814F37836BE33E /* Montserrat-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Regular.ttf"; path = "../assets/fonts/montserrat/Montserrat-Regular.ttf"; sourceTree = "<group>"; };
+		B21FCB28F91F1CC93A4C6B62 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-QRCodeScanner/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		B3E728AE63A84225A5268149 /* Montserrat-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraLightItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		B61040CE41484771933BC88C /* Montserrat-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-ExtraBold.ttf"; path = "../assets/fonts/montserrat/Montserrat-ExtraBold.ttf"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		D4292DFAFAFC4745A03C947F /* Montserrat-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-SemiBold.ttf"; path = "../assets/fonts/montserrat/Montserrat-SemiBold.ttf"; sourceTree = "<group>"; };
-		D4BD79BBAF344478B6796738 /* Montserrat-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-BlackItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-BlackItalic.ttf"; sourceTree = "<group>"; };
+		CEC8E1B1A604F004E172B81B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = QRCodeScanner/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D15DA6AD38E34783A569B74B /* Montserrat-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Medium.ttf"; path = "../assets/fonts/montserrat/Montserrat-Medium.ttf"; sourceTree = "<group>"; };
+		DA785B1BCB3742A390523EE6 /* Montserrat-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-SemiBoldItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		DAC1A3090013F89135580B95 /* Pods_QRCodeScanner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_QRCodeScanner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E0B2B709D8534A9B9CA54096 /* Montserrat-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-SemiBold.ttf"; path = "../assets/fonts/montserrat/Montserrat-SemiBold.ttf"; sourceTree = "<group>"; };
+		ECD30791A27445B0AFA966F7 /* Montserrat-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Black.ttf"; path = "../assets/fonts/montserrat/Montserrat-Black.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		EE2D6BB4DE098A81B108958C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = QRCodeScanner/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = QRCodeScanner/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* QRCodeScanner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "QRCodeScanner-Bridging-Header.h"; path = "QRCodeScanner/QRCodeScanner-Bridging-Header.h"; sourceTree = "<group>"; };
+		F21E1D81F2244869BEA57AA7 /* Montserrat-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-Thin.ttf"; path = "../assets/fonts/montserrat/Montserrat-Thin.ttf"; sourceTree = "<group>"; };
+		FC235025BD6644E5A9735617 /* Montserrat-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montserrat-MediumItalic.ttf"; path = "../assets/fonts/montserrat/Montserrat-MediumItalic.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,7 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				11AD7561219CC0B2AA68758A /* Pods_QRCodeScanner.framework in Frameworks */,
+				F6B4510345ABB17D17E4F15D /* Pods_QRCodeScanner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,52 +89,60 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				EE2D6BB4DE098A81B108958C /* PrivacyInfo.xcprivacy */,
+				CEC8E1B1A604F004E172B81B /* PrivacyInfo.xcprivacy */,
 			);
 			name = QRCodeScanner;
-			sourceTree = "<group>";
-		};
-		1C84B49F2461AC7E591A7FB3 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				4E9A1B4FD49B3E43E4DB1978 /* Pods-QRCodeScanner.debug.xcconfig */,
-				29A2F38B739E0D11F47A23CF /* Pods-QRCodeScanner.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				9D6EEBF584E7479B65B678B9 /* Pods_QRCodeScanner.framework */,
+				DAC1A3090013F89135580B95 /* Pods_QRCodeScanner.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		56905BFE76A84C019C9794C1 /* Resources */ = {
+		466FB68F34C24806ACF9D41E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				61835EB95B00412BA59540B1 /* Montserrat-Black.ttf */,
-				D4BD79BBAF344478B6796738 /* Montserrat-BlackItalic.ttf */,
-				9C3D133A40DB43D5A094E964 /* Montserrat-Bold.ttf */,
-				24BC375B7A4244D98D38BF7A /* Montserrat-BoldItalic.ttf */,
-				0574E54115EF4D9480AEADE5 /* Montserrat-ExtraBold.ttf */,
-				00BDC340C59B49F9AACA0B48 /* Montserrat-ExtraBoldItalic.ttf */,
-				03EC31ABCC2842E7BF687DBB /* Montserrat-ExtraLight.ttf */,
-				2A8B5FF25A1D48A3A17994E2 /* Montserrat-ExtraLightItalic.ttf */,
-				766FD961442245EE8B3B4F7A /* Montserrat-Italic.ttf */,
-				78A9C742DDBE4651898D1E47 /* Montserrat-Light.ttf */,
-				583EA26CF0F84EEF889DB49D /* Montserrat-LightItalic.ttf */,
-				52C1D510DF9F4EF7B63DA3B6 /* Montserrat-Medium.ttf */,
-				17AB2C1D09F94482BF67FDBE /* Montserrat-MediumItalic.ttf */,
-				40FB0F50322F4A4286AFEEA4 /* Montserrat-Regular.ttf */,
-				D4292DFAFAFC4745A03C947F /* Montserrat-SemiBold.ttf */,
-				A26B282290D54E6EB7EB49EB /* Montserrat-SemiBoldItalic.ttf */,
-				BAEE6E90113F460C8E122903 /* Montserrat-Thin.ttf */,
-				87FFEAD29F264C44A234592A /* Montserrat-ThinItalic.ttf */,
+				ECD30791A27445B0AFA966F7 /* Montserrat-Black.ttf */,
+				41A983B96A7D438FAD802624 /* Montserrat-BlackItalic.ttf */,
+				41CAA8AA6B4D4B25B70AEDA9 /* Montserrat-Bold.ttf */,
+				6FC3A66DA6AE4A8495FC2B5B /* Montserrat-BoldItalic.ttf */,
+				B61040CE41484771933BC88C /* Montserrat-ExtraBold.ttf */,
+				0EE16AF1F7B0447292E80F30 /* Montserrat-ExtraBoldItalic.ttf */,
+				158C7F36059A48548904DFB0 /* Montserrat-ExtraLight.ttf */,
+				B3E728AE63A84225A5268149 /* Montserrat-ExtraLightItalic.ttf */,
+				681E77ED46AE414D9B146670 /* Montserrat-Italic.ttf */,
+				876B5EAF27CF43BF9076C08A /* Montserrat-Light.ttf */,
+				02649FCFFE0F41BE9C3F6B55 /* Montserrat-LightItalic.ttf */,
+				D15DA6AD38E34783A569B74B /* Montserrat-Medium.ttf */,
+				FC235025BD6644E5A9735617 /* Montserrat-MediumItalic.ttf */,
+				AB36965C7D814F37836BE33E /* Montserrat-Regular.ttf */,
+				E0B2B709D8534A9B9CA54096 /* Montserrat-SemiBold.ttf */,
+				DA785B1BCB3742A390523EE6 /* Montserrat-SemiBoldItalic.ttf */,
+				F21E1D81F2244869BEA57AA7 /* Montserrat-Thin.ttf */,
+				99E6C1DBF3C54115A501BA92 /* Montserrat-ThinItalic.ttf */,
 			);
 			name = Resources;
+			sourceTree = "<group>";
+		};
+		6112759AF4BD7547C27DDCD9 /* QRCodeScanner */ = {
+			isa = PBXGroup;
+			children = (
+				B21FCB28F91F1CC93A4C6B62 /* ExpoModulesProvider.swift */,
+			);
+			name = QRCodeScanner;
+			sourceTree = "<group>";
+		};
+		7396A1F4302A980D3328C6CA /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				4644E466968FB694A04695CB /* Pods-QRCodeScanner.debug.xcconfig */,
+				745A24795A9849169C50F358 /* Pods-QRCodeScanner.release.xcconfig */,
+			);
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -151,9 +159,9 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				56905BFE76A84C019C9794C1 /* Resources */,
-				1C84B49F2461AC7E591A7FB3 /* Pods */,
-				D0F16DB35FB8A6A4202FB8DB /* ExpoModulesProviders */,
+				466FB68F34C24806ACF9D41E /* Resources */,
+				7396A1F4302A980D3328C6CA /* Pods */,
+				E3B1536B483E2B18772F50F4 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -168,14 +176,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A9F85CBAA7E140F9E464FD7D /* QRCodeScanner */ = {
-			isa = PBXGroup;
-			children = (
-				77488F36F17AB781E0DD482D /* ExpoModulesProvider.swift */,
-			);
-			name = QRCodeScanner;
-			sourceTree = "<group>";
-		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
@@ -185,10 +185,10 @@
 			path = QRCodeScanner/Supporting;
 			sourceTree = "<group>";
 		};
-		D0F16DB35FB8A6A4202FB8DB /* ExpoModulesProviders */ = {
+		E3B1536B483E2B18772F50F4 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				A9F85CBAA7E140F9E464FD7D /* QRCodeScanner */,
+				6112759AF4BD7547C27DDCD9 /* QRCodeScanner */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
@@ -201,13 +201,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "QRCodeScanner" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				EF657AC2CB1B9BD4C7901E21 /* [Expo] Configure project */,
+				653C4DE32E59021FB8C9CD96 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				15AAA6C63CF2549A8B77D434 /* [CP] Embed Pods Frameworks */,
+				1B5E8FB8CFC474560168B830 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -227,9 +227,7 @@
 				LastUpgradeCheck = 1130;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
-						DevelopmentTeam = EF8VE8N587;
 						LastSwiftMigration = 1250;
-						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -259,25 +257,25 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				A2E6C58F17D941D0B04A3778 /* Montserrat-Black.ttf in Resources */,
-				A337F48F7AA0405E8A40581F /* Montserrat-BlackItalic.ttf in Resources */,
-				BF7E3BE1239743EBBCF052E5 /* Montserrat-Bold.ttf in Resources */,
-				70333BBBB5FA4A14A4B880EB /* Montserrat-BoldItalic.ttf in Resources */,
-				6E22E6D09C4E4AC28AC570D3 /* Montserrat-ExtraBold.ttf in Resources */,
-				E5BD0E6BE65B4AC78612EEEE /* Montserrat-ExtraBoldItalic.ttf in Resources */,
-				2920D2AEFAE943BFAD174977 /* Montserrat-ExtraLight.ttf in Resources */,
-				D71F4963977E4527B941B79E /* Montserrat-ExtraLightItalic.ttf in Resources */,
-				878DBF41E2B44F1BB144A1BB /* Montserrat-Italic.ttf in Resources */,
-				E9B20AC9054D4414975AAE92 /* Montserrat-Light.ttf in Resources */,
-				B622A2E1D4554697846ADFCF /* Montserrat-LightItalic.ttf in Resources */,
-				6004D3789E504B5BBF92A885 /* Montserrat-Medium.ttf in Resources */,
-				1C54BECB136E442FAC4F721F /* Montserrat-MediumItalic.ttf in Resources */,
-				6E968184F64941DBA2FFE312 /* Montserrat-Regular.ttf in Resources */,
-				2C7A88A0B49E4EC893EC5947 /* Montserrat-SemiBold.ttf in Resources */,
-				E647C6FB050E42509B45B50D /* Montserrat-SemiBoldItalic.ttf in Resources */,
-				DF68BCC2D31243D5B6734CC8 /* Montserrat-Thin.ttf in Resources */,
-				65E73E1B3648401CAE1D678E /* Montserrat-ThinItalic.ttf in Resources */,
-				43018C79176ACF8F51FDF2F0 /* PrivacyInfo.xcprivacy in Resources */,
+				2CAEF428484D4ED78C3F3E48 /* Montserrat-Black.ttf in Resources */,
+				8841DD660D8D468DB53393E9 /* Montserrat-BlackItalic.ttf in Resources */,
+				E1930F59C7004FBCA216FEBB /* Montserrat-Bold.ttf in Resources */,
+				8CC622636FA741708A787286 /* Montserrat-BoldItalic.ttf in Resources */,
+				34B8C9987B6744CF84C2B880 /* Montserrat-ExtraBold.ttf in Resources */,
+				4CA72BDDE0B242D8B3D40A96 /* Montserrat-ExtraBoldItalic.ttf in Resources */,
+				E8C4E6F8F917412E999914BC /* Montserrat-ExtraLight.ttf in Resources */,
+				C15D0299D3264511967F7DE8 /* Montserrat-ExtraLightItalic.ttf in Resources */,
+				D4A229EC5CA44E838D8A089B /* Montserrat-Italic.ttf in Resources */,
+				C0C8E0AAB8D34A1BB590B4C9 /* Montserrat-Light.ttf in Resources */,
+				4A000463A62248E48EEC382B /* Montserrat-LightItalic.ttf in Resources */,
+				F1699E795EA44A829D0536EB /* Montserrat-Medium.ttf in Resources */,
+				7D33BFF98C034EB0B957F49B /* Montserrat-MediumItalic.ttf in Resources */,
+				D0D65588A9D94178BF55B35D /* Montserrat-Regular.ttf in Resources */,
+				4BFA798A9BB0465586E1F7BC /* Montserrat-SemiBold.ttf in Resources */,
+				D697E54464FD4434BDF647AC /* Montserrat-SemiBoldItalic.ttf in Resources */,
+				192EA7F3D23640AF9EA9AE5D /* Montserrat-Thin.ttf in Resources */,
+				20CFB7DA6D5940789CA5AA1C /* Montserrat-ThinItalic.ttf in Resources */,
+				4FACD84192D7A2FAFFB12E14 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -323,7 +321,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		15AAA6C63CF2549A8B77D434 /* [CP] Embed Pods Frameworks */ = {
+		1B5E8FB8CFC474560168B830 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -344,6 +342,30 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		653C4DE32E59021FB8C9CD96 /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/QRCodeScanner/QRCodeScanner.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-QRCodeScanner/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-QRCodeScanner/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-QRCodeScanner/expo-configure-project.sh\"\n";
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -383,30 +405,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-QRCodeScanner/Pods-QRCodeScanner-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		EF657AC2CB1B9BD4C7901E21 /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/QRCodeScanner/QRCodeScanner.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-QRCodeScanner/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-QRCodeScanner/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-QRCodeScanner/expo-configure-project.sh\"\n";
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -415,7 +413,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				82DA4FA7B899797A7360A320 /* ExpoModulesProvider.swift in Sources */,
+				F850667427982D525389B040 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -424,14 +422,12 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4E9A1B4FD49B3E43E4DB1978 /* Pods-QRCodeScanner.debug.xcconfig */;
+			baseConfigurationReference = 4644E466968FB694A04695CB /* Pods-QRCodeScanner.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = QRCodeScanner/QRCodeScanner.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = EF8VE8N587;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -463,14 +459,12 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 29A2F38B739E0D11F47A23CF /* Pods-QRCodeScanner.release.xcconfig */;
+			baseConfigurationReference = 745A24795A9849169C50F358 /* Pods-QRCodeScanner.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = QRCodeScanner/QRCodeScanner.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = EF8VE8N587;
 				INFOPLIST_FILE = QRCodeScanner/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
