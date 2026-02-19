@@ -1,93 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Scan: Safe QR Scanner - Fast Barcode & Code Reader</title>
-    <meta name="description"
-        content="Experience the safest and fastest QR scanner! Ad-free scanning, instant QR creation, and secure link validation to protect your privacy.">
-    <link rel="stylesheet" href="style.css">
+    <title>Quick Scan - Fast & Safe QR Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body class="antialiased">
 
-    <header>
-        <div class="container">
-            <a href="#" class="logo">Quick Scan</a>
+    <nav class="fixed w-full z-50 top-0 apple-blur border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xs underline decoration-2">QS</span>
+                </div>
+                <span class="text-lg font-semibold tracking-tight">Quick Scan</span>
+            </div>
+            <a href="https://apps.apple.com/us/app/quick-scan-safe-qr-scanner/id6758727796"
+                class="bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-all">
+                Download
+            </a>
         </div>
-    </header>
+    </nav>
 
-    <main>
-        <section class="hero container">
-            <h1>Quick Scan: Safe QR Scanner</h1>
-            <p class="subtitle">Fast Barcode & Code Reader</p>
-            <p
-                style="margin-bottom: 30px; color: var(--text-color); font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Experience the safest and fastest QR scanner! Ad-free scanning, instant QR creation, and secure link
-                validation to protect your privacy. Scan anything in seconds!
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 gradient-text leading-snug pb-2">
+                Scan QR Codes Instantly & Safely
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                The fastest, most secure way to read barcodes and QR codes. Experience a seamless scanning process
+                directly on your iPhone without compromising your privacy.
             </p>
-
-            <div class="app-showcase">
-                <img src="assets/1.PNG" alt="Quick Scan App Interface 1" class="app-screenshot">
-                <img src="assets/2.PNG" alt="Quick Scan App Interface 2" class="app-screenshot">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://apps.apple.com/us/app/quick-scan-safe-qr-scanner/id6758727796"
+                    class="transition-transform active:scale-95">
+                    <img src="https://camo.githubusercontent.com/30f50ff4d0d1beb40b71be1f37066725334122311814765ef6045728f96dcce3/68747470733a2f2f646576656c6f7065722e6170706c652e636f6d2f6173736574732f656c656d656e74732f6261646765732f646f776e6c6f61642d6f6e2d7468652d6170702d73746f72652e737667"
+                        alt="Download on App Store" class="h-14">
+                </a>
             </div>
+        </div>
+    </section>
 
-
-        </section>
-
-        <section class="container content-section">
-            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem; line-height: 1.8;">
-                Simplify your digital life with our advanced scanning technology. Whether it's a WiFi password, a
-                product barcode, a website URL, or a digital business card, get the information you need in
-                milliseconds.
-            </p>
-
-            <h2>Why Choose Our Scanner?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Ultra-Fast Performance</h3>
-                    <p>Our AI-powered engine scans even in low light or from difficult angles.</p>
+    <section class="py-24 bg-gray-50 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center p-4">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
+                        ⚡️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-500 leading-relaxed">Instantly recognize and decode all standard 1D and 2D
+                        barcodes with zero delay.</p>
                 </div>
-                <div class="feature-card">
-                    <h3>Privacy First</h3>
-                    <p>Your security is our priority. We automatically check links for malicious content before you open
-                        them.</p>
+                <div class="text-center p-4">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">100% Private</h3>
+                    <p class="text-gray-500 leading-relaxed">Your data stays yours. Quick Scan operates entirely
+                        on-device and collects absolutely no personal data.</p>
                 </div>
-                <div class="feature-card">
-                    <h3>All-in-One Generator</h3>
-                    <p>Create your own custom QR codes for websites, contacts, text, or WiFi networks instantly.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Smart History</h3>
-                    <p>Keep a well-organized history of all your scans for easy access later.</p>
+                <div class="text-center p-4">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
+                        ✨
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Easy to Use</h3>
+                    <p class="text-gray-500 leading-relaxed">A clean, minimalist interface designed for iPhone. Just
+                        point your camera and let the app do the rest.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="container content-section">
-            <h2>Key Features</h2>
-            <ul class="feature-list">
-                <li>Supports all formats: QR, Data Matrix, Aztec, UPC, EAN, Code 39, and more.</li>
-                <li>Scan directly from your Photos/Gallery.</li>
-                <li>Built-in flashlight for dark environments.</li>
-                <li>100% Offline mode available for basic scanning.</li>
-                <li>Batch scan mode for professional inventory management.</li>
-            </ul>
-
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="links">
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-and-conditions.html">Terms & Conditions</a>
+    <section class="py-24 overflow-hidden px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-16 tracking-tight">Discover the App</h2>
+            <div class="flex overflow-x-auto space-x-6 pb-10 no-scrollbar snap-x snap-mandatory justify-center px-6">
+                <div class="flex-shrink-0 w-64 snap-start">
+                    <img src="assets/1.jpeg" alt="App Screen 1"
+                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
+                </div>
+                <div class="flex-shrink-0 w-64 snap-start">
+                    <img src="assets/2.jpeg" alt="App Screen 2"
+                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
+                </div>
+                <div class="flex-shrink-0 w-64 snap-start">
+                    <img src="assets/3.jpeg" alt="App Screen 3"
+                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
+                </div>
             </div>
-            <p>&copy; 2026 Quick Scan. All rights reserved.</p>
+        </div>
+    </section>
+
+
+
+    <footer class="py-16 bg-white border-t border-gray-100 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center space-x-2 mb-4 justify-center md:justify-start">
+                    <div class="w-6 h-6 bg-black rounded flex items-center justify-center">
+                        <span class="text-white font-bold text-[8px] underline decoration-1">QS</span>
+                    </div>
+                    <span class="font-bold">Quick Scan</span>
+                </div>
+                <p class="text-gray-400 text-sm">©2024 Ali Eren Sevinc</p>
+            </div>
+            <div class="flex space-x-8 text-sm text-gray-500">
+                <a href="privacy-policy.html" class="hover:text-black transition-colors">Privacy Policy</a>
+                <a href="terms-and-conditions.html" class="hover:text-black transition-colors">Terms and Conditions</a>
+                <a href="mailto:sevinc.aeren@gmail.com" class="hover:text-black transition-colors">Contact</a>
+            </div>
         </div>
     </footer>
 
