@@ -29,11 +29,16 @@ import ListItem from '../components/ListItem';
 import EmptyState from '../components/EmptyState';
 import Header from '../components/Header';
 import ScanResultModal from '../components/ScanResultModal'; // Import
+import ShareQRModal from '../components/ShareQRModal'; // Import
+import EditNameModal from '../components/EditNameModal'; // Import
+import CreateQRModal from '../components/CreateQRModal'; // Import
+import ItemActionSheet from '../components/ItemActionSheet'; // Import
 import { useTheme } from '../context/ThemeContext';
 import {
   addScannedCode,
   getScannedCodes,
   deleteScannedCode,
+  updateScannedCodeName,
 } from '../utils/storage';
 
 export default function HomeScreen() {
@@ -53,8 +58,21 @@ export default function HomeScreen() {
   const [modalVisible, setModalVisible] = useState(false);
   const [currentScan, setCurrentScan] = useState('');
 
+  const [shareQRModalVisible, setShareQRModalVisible] = useState(false);
+  const [shareQRData, setShareQRData] = useState('');
+  const [shareQRTitle, setShareQRTitle] = useState('');
+
+  const [editNameModalVisible, setEditNameModalVisible] = useState(false);
+  const [editItem, setEditItem] = useState(null);
+
+  const [createQRModalVisible, setCreateQRModalVisible] = useState(false);
+
+  // Selected item for Action Sheet
+  const [selectedItem, setSelectedItem] = useState(null);
+
   // Ref
   const bottomSheetRef = useRef(null);
+  const itemActionSheetRef = useRef(null);
   const isLocked = useRef(false); // Lock for debounce
 
   // Variables
@@ -115,70 +133,89 @@ export default function HomeScreen() {
     }, 1000);
   }, []);
 
-  const handleItemPress = useCallback((item) => {
-    const options = ['Open', 'Share', 'Copy', 'Delete', 'Cancel'];
-    const destructiveButtonIndex = 3; // Delete
-    const cancelButtonIndex = 4;
+  const handleSaveName = useCallback((newName) => {
+    if (editItem) {
+      const updated = updateScannedCodeName(editItem.id, newName);
+      setScannedData(updated);
+    }
+    setEditNameModalVisible(false);
+    setEditItem(null);
+  }, [editItem]);
 
-    ActionSheetIOS.showActionSheetWithOptions(
-      {
-        options,
-        cancelButtonIndex,
-        destructiveButtonIndex,
-        title: 'Actions',
-        message: item.data,
-      },
-      async (buttonIndex) => {
-        if (buttonIndex === 0) {
-          // Open
-          try {
-            const supported = await Linking.canOpenURL(item.data);
-            if (supported) {
-              await Linking.openURL(item.data);
-            } else {
-              Toast.show({
-                type: 'error',
-                text1: 'Cannot open this link',
-              });
-            }
-          } catch (error) {
-            // Checking if it's a valid URL string first
-            if (item.data.startsWith('http')) {
-              Toast.show({
-                type: 'error',
-                text1: 'Error opening link',
-              });
-            } else {
-              // Search on google if not a link
-              Linking.openURL(
-                `https://www.google.com/search?q=${encodeURIComponent(item.data)}`
-              );
-            }
-          }
-        } else if (buttonIndex === 1) {
-          // Share
-          try {
-            await Share.share({
-              message: item.data,
+  const handleCreateQR = useCallback((data, title) => {
+    const updated = addScannedCode(data, title);
+    setScannedData(updated);
+    setCreateQRModalVisible(false);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    bottomSheetRef.current?.snapToIndex(1);
+  }, []);
+
+  const handleItemPress = useCallback((item) => {
+    setSelectedItem(item);
+    itemActionSheetRef.current?.present();
+  }, []);
+
+  const handleItemAction = useCallback(async (actionId, item) => {
+    itemActionSheetRef.current?.dismiss();
+
+    // Small delay to let the bottom sheet closing animation start
+    setTimeout(async () => {
+      if (actionId === 'open') {
+        // Open
+        try {
+          const supported = await Linking.canOpenURL(item.data);
+          if (supported) {
+            await Linking.openURL(item.data);
+          } else {
+            Toast.show({
+              type: 'error',
+              text1: 'Cannot open this link',
             });
-          } catch (error) {
-            console.error(error);
           }
-        } else if (buttonIndex === 2) {
-          // Copy
-          Clipboard.setString(item.data);
-          Toast.show({
-            type: 'success',
-            text1: 'Copied to Clipboard',
-          });
-        } else if (buttonIndex === 3) {
-          // Delete
-          const updated = deleteScannedCode(item.id);
-          setScannedData(updated);
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        } catch (error) {
+          if (item.data.startsWith('http')) {
+            Toast.show({
+              type: 'error',
+              text1: 'Error opening link',
+            });
+          } else {
+            Linking.openURL(
+              `https://www.google.com/search?q=${encodeURIComponent(item.data)}`
+            );
+          }
         }
+      } else if (actionId === 'share') {
+        // Share
+        try {
+          await Share.share({
+            message: item.data,
+          });
+        } catch (error) {
+          console.error(error);
+        }
+      } else if (actionId === 'copy') {
+        // Copy
+        Clipboard.setString(item.data);
+        Toast.show({
+          type: 'success',
+          text1: 'Copied to Clipboard',
+        });
+      } else if (actionId === 'show_qr') {
+        // Show QR
+        setShareQRData(item.data);
+        setShareQRTitle(item.title || '');
+        setShareQRModalVisible(true);
+      } else if (actionId === 'rename') {
+        // Rename
+        setEditItem(item);
+        setEditNameModalVisible(true);
+      } else if (actionId === 'delete') {
+        // Delete
+        const updated = deleteScannedCode(item.id);
+        setScannedData(updated);
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
-    );
+    }, 100);
   }, []);
 
   if (!permission) {
@@ -236,6 +273,13 @@ export default function HomeScreen() {
               color="white"
             />
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.controlButton}
+            onPress={() => setCreateQRModalVisible(true)}
+          >
+            <Ionicons name="add" size={24} color="white" />
+          </TouchableOpacity>
         </View>
       </View>
 
@@ -245,8 +289,8 @@ export default function HomeScreen() {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <ListItem
-              title={item.data}
-              subtitle={new Date(item.date).toLocaleTimeString()}
+              title={item.title || item.data}
+              subtitle={item.title ? item.data : new Date(item.date).toLocaleTimeString()}
               left={
                 <Ionicons
                   name="qr-code-outline"
@@ -273,6 +317,32 @@ export default function HomeScreen() {
         visible={modalVisible}
         data={currentScan}
         onClose={handleCloseModal}
+      />
+
+      <ShareQRModal
+        visible={shareQRModalVisible}
+        data={shareQRData}
+        title={shareQRTitle}
+        onClose={() => setShareQRModalVisible(false)}
+      />
+
+      <EditNameModal
+        visible={editNameModalVisible}
+        data={editItem ? editItem.title || '' : ''}
+        onClose={() => setEditNameModalVisible(false)}
+        onSave={handleSaveName}
+      />
+
+      <CreateQRModal
+        visible={createQRModalVisible}
+        onClose={() => setCreateQRModalVisible(false)}
+        onSave={handleCreateQR}
+      />
+
+      <ItemActionSheet
+        ref={itemActionSheetRef}
+        item={selectedItem}
+        onAction={handleItemAction}
       />
     </SafeAreaView>
   );

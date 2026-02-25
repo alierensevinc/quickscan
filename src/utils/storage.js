@@ -20,12 +20,13 @@ export const getScannedCodes = () => {
   return customData ? JSON.parse(customData) : [];
 };
 
-export const addScannedCode = (codeData) => {
+export const addScannedCode = (codeData, title = undefined) => {
   const currentCodes = getScannedCodes();
   const newCode = {
     id: Date.now().toString(),
     data: codeData,
     date: new Date().toISOString(),
+    ...(title ? { title } : {}),
   };
 
   // Optional: Prevent duplicates (commented out for now as user might want history)
@@ -45,6 +46,18 @@ export const clearScannedCodes = () => {
 export const deleteScannedCode = (id) => {
   const currentCodes = getScannedCodes();
   const updatedCodes = currentCodes.filter((code) => code.id !== id);
+  storage.set(CONSTANTS.SCANNED_CODES_KEY, JSON.stringify(updatedCodes));
+  return updatedCodes;
+};
+
+export const updateScannedCodeName = (id, title) => {
+  const currentCodes = getScannedCodes();
+  const updatedCodes = currentCodes.map((code) => {
+    if (code.id === id) {
+      return { ...code, title };
+    }
+    return code;
+  });
   storage.set(CONSTANTS.SCANNED_CODES_KEY, JSON.stringify(updatedCodes));
   return updatedCodes;
 };
