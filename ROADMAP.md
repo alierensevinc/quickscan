@@ -1,6 +1,6 @@
 # Roadmap
 
-Current: v1.1.0 (3) — Expo SDK 57 / RN 0.86. QR only (no barcodes, by design).
+Current: v1.2.0 (4) — Expo SDK 57 / RN 0.86. QR only (no barcodes, by design).
 
 ## Done
 
