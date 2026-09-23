@@ -4,7 +4,14 @@ import { View, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 
 import { useTheme } from '../context/ThemeContext';
 
-const SearchBar = ({ value, onChangeText, placeholder, onClear, style }) => {
+const SearchBar = ({
+  value,
+  onChangeText,
+  placeholder,
+  onClear,
+  style,
+  InputComponent = TextInput,
+}) => {
   const theme = useTheme();
 
   const styles = useMemo(
@@ -33,7 +40,7 @@ const SearchBar = ({ value, onChangeText, placeholder, onClear, style }) => {
   return (
     <View style={[styles.container, style]}>
       <Ionicons name="search" size={20} color={theme.colors.placeholder} />
-      <TextInput
+      <InputComponent
         style={styles.input}
         value={value}
         onChangeText={onChangeText}

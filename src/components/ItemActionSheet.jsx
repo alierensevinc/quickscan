@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { BottomSheetModal, BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
+import { parseQR } from '../utils/parseQR';
 
 const ItemActionSheet = forwardRef(({ item, onAction }, ref) => {
     const { colors } = useTheme();
@@ -18,8 +19,10 @@ const ItemActionSheet = forwardRef(({ item, onAction }, ref) => {
         []
     );
 
+    const primary = parseQR(item?.data).action;
     const actions = [
-        { id: 'open', label: 'Open', icon: 'open-outline', color: colors.text },
+        ...(primary ? [{ id: 'open', label: primary.title, icon: primary.icon, color: colors.text }] : []),
+        { id: 'favorite', label: item?.favorite ? 'Remove from Favorites' : 'Add to Favorites', icon: item?.favorite ? 'star' : 'star-outline', color: colors.text },
         { id: 'share', label: 'Share', icon: 'share-outline', color: colors.text },
         { id: 'copy', label: 'Copy', icon: 'copy-outline', color: colors.text },
         { id: 'show_qr', label: 'Show QR', icon: 'qr-code-outline', color: colors.text },

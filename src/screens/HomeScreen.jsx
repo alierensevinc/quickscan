@@ -19,7 +19,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
+import BottomSheet, {
+  BottomSheetFlatList,
+  BottomSheetTextInput,
+} from '@gorhom/bottom-sheet';
 import {
   CameraView,
   scanFromURLAsync,
@@ -45,12 +48,16 @@ import {
   getScannedCodes,
   deleteScannedCode,
   updateScannedCodeName,
+  toggleScannedCodeFavorite,
 } from '../utils/storage';
+import { parseQR } from '../utils/parseQR';
+import SearchBar from '../components/SearchBar';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
   const [permission, requestPermission] = useCameraPermissions();
   const [scannedData, setScannedData] = useState([]);
+  const [query, setQuery] = useState('');
   const [isScanning, setIsScanning] = useState(true);
 
   // Flash State
@@ -88,6 +95,19 @@ export default function HomeScreen() {
 
   // Variables
   const snapPoints = useMemo(() => ['30%', '50%'], []);
+
+  // Favorites first, then filtered by search query
+  const visibleData = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return scannedData
+      .filter(
+        (item) =>
+          !q ||
+          item.data.toLowerCase().includes(q) ||
+          item.title?.toLowerCase().includes(q)
+      )
+      .sort((a, b) => !!b.favorite - !!a.favorite);
+  }, [scannedData, query]);
 
   const pinchGesture = useMemo(
     () =>
@@ -219,29 +239,13 @@ export default function HomeScreen() {
     // Small delay to let the bottom sheet closing animation start
     setTimeout(async () => {
       if (actionId === 'open') {
-        // Open
         try {
-          const supported = await Linking.canOpenURL(item.data);
-          if (supported) {
-            await Linking.openURL(item.data);
-          } else {
-            Toast.show({
-              type: 'error',
-              text1: 'Cannot open this link',
-            });
-          }
+          await Linking.openURL(parseQR(item.data).action.url);
         } catch (error) {
-          if (item.data.startsWith('http')) {
-            Toast.show({
-              type: 'error',
-              text1: 'Error opening link',
-            });
-          } else {
-            Linking.openURL(
-              `https://www.google.com/search?q=${encodeURIComponent(item.data)}`
-            );
-          }
+          Toast.show({ type: 'error', text1: 'Could not open' });
         }
+      } else if (actionId === 'favorite') {
+        setScannedData(toggleScannedCodeFavorite(item.id));
       } else if (actionId === 'share') {
         // Share
         try {
@@ -351,9 +355,27 @@ export default function HomeScreen() {
         </View>
       </GestureDetector>
 
-      <BottomSheet ref={bottomSheetRef} index={0} snapPoints={snapPoints}>
+      <BottomSheet
+        ref={bottomSheetRef}
+        index={0}
+        snapPoints={snapPoints}
+        keyboardBehavior="extend"
+      >
         <BottomSheetFlatList
-          data={scannedData}
+          data={visibleData}
+          keyboardShouldPersistTaps="handled"
+          ListHeaderComponent={
+            scannedData.length > 0 && (
+              <SearchBar
+                value={query}
+                onChangeText={setQuery}
+                onClear={() => setQuery('')}
+                placeholder="Search history"
+                InputComponent={BottomSheetTextInput}
+                style={{ marginBottom: 16 }}
+              />
+            )
+          }
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <ListItem
@@ -365,7 +387,7 @@ export default function HomeScreen() {
               }
               left={
                 <Ionicons
-                  name="qr-code-outline"
+                  name={item.favorite ? 'star' : 'qr-code-outline'}
                   size={24}
                   color={colors.text}
                 />
@@ -376,11 +398,19 @@ export default function HomeScreen() {
           style={{ flex: 1 }}
           contentContainerStyle={{ padding: 32, minHeight: '100%' }}
           ListEmptyComponent={
-            <EmptyState
-              title="No Codes Scanned"
-              description="Point the camera at a QR code to start scanning."
-              icon="qr-code-outline"
-            />
+            query ? (
+              <EmptyState
+                title="No Results"
+                description={`Nothing matches "${query}".`}
+                icon="search-outline"
+              />
+            ) : (
+              <EmptyState
+                title="No Codes Scanned"
+                description="Point the camera at a QR code to start scanning."
+                icon="qr-code-outline"
+              />
+            )
           }
         />
       </BottomSheet>

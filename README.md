@@ -1,113 +1,47 @@
-# React Native Expo Template
+# QR Code Scanner
 
-A modern, feature-rich starter template for building mobile apps with **Expo (SDK 54)**, **React Native (0.81)**, and **React (19)**.
+A fast, minimal QR code scanner for iOS, built with **Expo SDK 57**, **React Native 0.86** and **React 19**.
 
-This template comes pre-configured with the latest **React Navigation v7**, **Reanimated v4**, and essential libraries for state management, localization, storage, and more.
+## Features
 
-## 🚀 Features
+- **Scan** QR codes with the camera (pinch to zoom, flashlight) or from a photo in the gallery.
+- **Smart actions** based on the content: open links, copy Wi‑Fi passwords, call, email, SMS, open locations in Maps, contact cards, or search plain text.
+- **History** of every scan, stored locally with MMKV. Rescanning a code moves it to the top instead of duplicating it.
+- **Search & favorites**: filter history by content or name, pin favorites to the top.
+- **Create & share** your own QR codes, rename items, copy or share their content.
 
-- **Expo SDK 54**: The latest Expo SDK.
-- **React Native 0.81**: Latest stable release.
-- **React Navigation v7**: The newest version of the navigation library.
-- **State Management**: **Zustand** for simple and scalable state management.
-- **Form Validation**: **react-hook-form** + **zod** for easy and robust form handling.
-- **Localization**: **i18next** & **react-i18next** pre-configured for multi-language support.
-- **UI System**: A comprehensive set of 23+ theme-aware components (Buttons, Inputs, Modals, etc.).
-- **Maps**: **react-native-maps** with **supercluster** and **react-native-map-clustering**.
-- **Storage**: **react-native-mmkv** for fastest mobile key-value storage.
-- **Animations**: **Reanimated 4**, **Gesture Handler** & **Skia** for high-performance graphics.
-- **Performance**: **FlashList** for high-performance lists.
-- **Utilities**: `expo-location`, `expo-notifications`, `axios`, `expo-linking`, `expo-haptics`, `expo-store-review` and more.
-
-## 🎨 UI Component Library
-
-This template includes a robust library of custom UI components.
-Detailed usage instructions are available in [COMPONENTS.md](./COMPONENTS.md).
-
-Includes:
-
-- **Core**: Button, Input, Checkbox, Radio, Toggle, Chip, Segment
-- **Display**: Card, Avatar, Badge, Header, Divider, Loading, ProgressBar
-- **Feedback**: Alert, Toast, Modal, BottomSheet, EmptyState, Skeleton
-- **Data**: FlashList integration, Select, DateTime, Range, SearchBar
-- **Navigation**: FAB, ListItem
-- **Forms**: FormInput (with validation)
-
-## 📋 Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-- **Node.js** (Latest LTS recommended)
-- **iDS Simulator** (Mac only) or **Android Emulator** setup.
-
-## 🛠 Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/alierensevinc/react-native-expo-template.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd react-native-expo-template
-   ```
-
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-## 🏃‍♂️ Running the App
-
-To start the development server:
+## Getting started
 
 ```bash
-npm start
-# or
-npx expo start
+npm install
+npx expo run:ios --device
 ```
 
-### Run on specific platforms:
+The app uses a development build (`expo-dev-client`), not Expo Go. Once installed, start Metro with:
 
-- **iOS:**
+```bash
+npx expo start --dev-client
+```
 
-  ```bash
-  npm run ios
-  ```
+You can also open `ios/QRCodeScanner.xcworkspace` in Xcode and run from there while Metro is running. The camera only works on a real device.
 
-- **Android:**
+## Project structure
 
-  ```bash
-  npm run android
-  ```
+```
+App.js                  Navigation, providers, font loading
+src/screens/            HomeScreen (camera + history), OnboardingScreen
+src/components/         UI components (see COMPONENTS.md)
+src/utils/storage.js    Scan history in MMKV
+src/utils/parseQR.js    Detects QR content type and its action
+src/i18n/               Translations (en, tr)
+```
 
-- **Web:**
-  ```bash
-  npm run web
-  ```
+## Checks
 
-## 📦 Key Dependencies
+```bash
+node scripts/check-parseQR.mjs
+```
 
-| Package                      | Version  | Description              |
-| :--------------------------- | :------- | :----------------------- |
-| `expo`                       | ~54.0.30 | Core Expo SDK            |
-| `react-native`               | 0.81.5   | Mobile Framework         |
-| `@react-navigation/native`   | ^7.1.20  | Navigation (v7)          |
-| `zustand`                    | ^5.0.8   | State Management         |
-| `react-hook-form`            | ^7.69.0  | Form Library             |
-| `zod`                        | ^4.2.1   | Schema Validation        |
-| `i18next`                    | ^25.6.3  | Internationalization     |
-| `react-native-mmkv`          | ^3.3.0   | High-performance Storage |
-| `react-native-maps`          | 1.20.1   | Map Integration          |
-| `react-native-reanimated`    | ~4.1.1   | Animations               |
-| `@shopify/react-native-skia` | 2.2.12   | 2D Graphics              |
+## Roadmap
 
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/alierensevinc/react-native-expo-template/issues).
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
+See [ROADMAP.md](./ROADMAP.md).

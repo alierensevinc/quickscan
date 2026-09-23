@@ -21,7 +21,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "We need access to your camera to scan QR codes and barcodes.",
+          "cameraPermission": "We need access to your camera to scan QR codes.",
           "microphonePermission": false
         }
       ],

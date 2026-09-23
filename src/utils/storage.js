@@ -22,18 +22,20 @@ export const getScannedCodes = () => {
 
 export const addScannedCode = (codeData, title = undefined) => {
   const currentCodes = getScannedCodes();
+  // Rescanning an existing code moves it to the top instead of duplicating it
+  const existing = currentCodes.find((code) => code.data === codeData);
   const newCode = {
-    id: Date.now().toString(),
+    ...existing,
+    id: existing?.id ?? Date.now().toString(),
     data: codeData,
     date: new Date().toISOString(),
     ...(title ? { title } : {}),
   };
 
-  // Optional: Prevent duplicates (commented out for now as user might want history)
-  // const exists = currentCodes.some(code => code.data === codeData);
-  // if (exists) return currentCodes;
-
-  const updatedCodes = [newCode, ...currentCodes];
+  const updatedCodes = [
+    newCode,
+    ...currentCodes.filter((code) => code !== existing),
+  ];
   storage.set(CONSTANTS.SCANNED_CODES_KEY, JSON.stringify(updatedCodes));
   return updatedCodes;
 };
@@ -46,6 +48,14 @@ export const clearScannedCodes = () => {
 export const deleteScannedCode = (id) => {
   const currentCodes = getScannedCodes();
   const updatedCodes = currentCodes.filter((code) => code.id !== id);
+  storage.set(CONSTANTS.SCANNED_CODES_KEY, JSON.stringify(updatedCodes));
+  return updatedCodes;
+};
+
+export const toggleScannedCodeFavorite = (id) => {
+  const updatedCodes = getScannedCodes().map((code) =>
+    code.id === id ? { ...code, favorite: !code.favorite } : code
+  );
   storage.set(CONSTANTS.SCANNED_CODES_KEY, JSON.stringify(updatedCodes));
   return updatedCodes;
 };

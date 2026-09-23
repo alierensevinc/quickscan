@@ -38,11 +38,11 @@ export default function OnboardingScreen() {
         </View>
 
         <Text style={[styles.title, { color: colors.text }]}>
-          Barcode Reader
+          QR Code Scanner
         </Text>
 
         <Text style={[styles.description, { color: colors.placeholder }]}>
-          Fast and easy QR code and barcode scanner. Keep track of your scans
+          Fast and easy QR code scanner. Keep track of your scans
           and share them instantly.
         </Text>
 

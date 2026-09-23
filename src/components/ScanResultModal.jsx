@@ -13,6 +13,7 @@ import Toast from 'react-native-toast-message';
 
 import Button from './Button';
 import { useTheme } from '../context/ThemeContext';
+import { parseQR } from '../utils/parseQR';
 
 const ScanResultModal = ({ visible, data, onClose }) => {
   const { colors, spacing, typography } = useTheme();
@@ -25,71 +26,15 @@ const ScanResultModal = ({ visible, data, onClose }) => {
     });
   }, [data]);
 
-  const handleOpenLink = useCallback(async () => {
+  const info = useMemo(() => parseQR(data), [data]);
+
+  const handleAction = useCallback(async () => {
     try {
-      const supported = await Linking.canOpenURL(data);
-      if (supported) {
-        await Linking.openURL(data);
-      } else {
-        Toast.show({
-          type: 'error',
-          text1: 'Cannot open this link',
-        });
-      }
+      await Linking.openURL(info.action.url);
     } catch (error) {
-      Toast.show({
-        type: 'error',
-        text1: 'Error opening link',
-      });
+      Toast.show({ type: 'error', text1: 'Could not open' });
     }
-  }, [data]);
-
-  const contentInfo = useMemo(() => {
-    if (!data) return { type: 'TEXT', display: data };
-
-    // 1. Check for WiFi
-    // Format: WIFI:S:MySSID;T:WPA;P:MyPass;;
-    if (data.startsWith('WIFI:')) {
-      const ssidMatch = data.match(/S:([^;]+)/);
-      const passMatch = data.match(/P:([^;]+)/);
-      return {
-        type: 'WIFI',
-        display: `Network: ${ssidMatch ? ssidMatch[1] : 'Unknown'}\nPassword: ${passMatch ? passMatch[1] : 'None'}`,
-        meta: {
-          ssid: ssidMatch ? ssidMatch[1] : null,
-          password: passMatch ? passMatch[1] : null,
-        },
-      };
-    }
-
-    // 2. Check for URL
-    let isUrl = false;
-    try {
-      new URL(data);
-      isUrl = true;
-    } catch {
-      isUrl = data?.startsWith('http://') || data?.startsWith('https://');
-    }
-
-    if (isUrl) {
-      let hostname = 'URL';
-      try {
-        const urlObj = new URL(data);
-        hostname = urlObj.hostname;
-      } catch (e) {
-        // fallback extract
-        const match = data.match(/^(https?:\/\/)?([^\/]+)/);
-        if (match) hostname = match[2];
-      }
-      return {
-        type: 'URL',
-        display: data,
-        meta: { hostname },
-      };
-    }
-
-    return { type: 'TEXT', display: data };
-  }, [data]);
+  }, [info]);
 
   return (
     <Modal
@@ -112,18 +57,11 @@ const ScanResultModal = ({ visible, data, onClose }) => {
           <View
             style={[styles.content, { backgroundColor: colors.background }]}
           >
-            {contentInfo.type === 'URL' && (
-              <Text style={[styles.label, { color: colors.placeholder }]}>
-                Link to: {contentInfo.meta.hostname}
-              </Text>
-            )}
-            {contentInfo.type === 'WIFI' && (
-              <Text style={[styles.label, { color: colors.placeholder }]}>
-                WiFi Configuration
-              </Text>
-            )}
+            <Text style={[styles.label, { color: colors.placeholder }]}>
+              {info.label}
+            </Text>
             <Text style={[styles.dataText, { color: colors.text }]}>
-              {contentInfo.display}
+              {info.display}
             </Text>
           </View>
 
@@ -137,30 +75,27 @@ const ScanResultModal = ({ visible, data, onClose }) => {
               />
             </View>
 
-            {contentInfo.type === 'URL' && (
+            {info.copy && (
               <View style={styles.buttonWrapper}>
                 <Button
-                  title="Open"
-                  onPress={handleOpenLink}
+                  title={info.copy.title}
+                  onPress={() => {
+                    Clipboard.setString(info.copy.value);
+                    Toast.show({ type: 'success', text1: 'Copied to Clipboard' });
+                  }}
                   variant="primary"
-                  icon="open-outline"
+                  icon="key-outline"
                 />
               </View>
             )}
 
-            {contentInfo.type === 'WIFI' && contentInfo.meta.password && (
+            {info.action && (
               <View style={styles.buttonWrapper}>
                 <Button
-                  title="Copy Pass"
-                  onPress={() => {
-                    Clipboard.setString(contentInfo.meta.password);
-                    Toast.show({
-                      type: 'success',
-                      text1: 'Password Copied',
-                    });
-                  }}
+                  title={info.action.title}
+                  onPress={handleAction}
                   variant="primary"
-                  icon="key-outline"
+                  icon={info.action.icon}
                 />
               </View>
             )}
