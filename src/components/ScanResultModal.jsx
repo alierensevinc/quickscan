@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -223,7 +223,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-
-import { useMemo } from 'react';
 
 export default ScanResultModal;

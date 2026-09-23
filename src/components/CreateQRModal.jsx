@@ -113,10 +113,6 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: 'bold',
     },
-    title: {
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
     actions: {
         flexDirection: 'row',
         justifyContent: 'flex-end',

@@ -18,9 +18,15 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import {
+  CameraView,
+  scanFromURLAsync,
+  useCameraPermissions,
+} from 'expo-camera';
 import * as Haptics from 'expo-haptics';
+import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Toast from 'react-native-toast-message';
@@ -50,6 +56,11 @@ export default function HomeScreen() {
   // Flash State
   const [isFlashOn, setIsFlashOn] = useState(false);
 
+  // Zoom State (pinch-to-zoom)
+  const [zoom, setZoom] = useState(0);
+  const zoomRef = useRef(0);
+  const zoomStartRef = useRef(0);
+
   // App State for Battery Optimization
   const appState = useRef(AppState.currentState);
   const [appStateVisible, setAppStateVisible] = useState(appState.current);
@@ -77,6 +88,24 @@ export default function HomeScreen() {
 
   // Variables
   const snapPoints = useMemo(() => ['30%', '50%'], []);
+
+  const pinchGesture = useMemo(
+    () =>
+      Gesture.Pinch()
+        .runOnJS(true)
+        .onStart(() => {
+          zoomStartRef.current = zoomRef.current;
+        })
+        .onUpdate((e) => {
+          const next = Math.min(
+            Math.max(zoomStartRef.current + (e.scale - 1) * 0.5, 0),
+            1
+          );
+          zoomRef.current = next;
+          setZoom(next);
+        }),
+    []
+  );
 
   // Load data on mount & AppState Listener
   useEffect(() => {
@@ -124,6 +153,32 @@ export default function HomeScreen() {
     bottomSheetRef.current?.snapToIndex(1);
   }, []);
 
+  const handlePickFromGallery = useCallback(async () => {
+    const mediaPermission =
+      await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!mediaPermission.granted) {
+      Toast.show({ type: 'error', text1: 'Gallery permission is required' });
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      quality: 1,
+    });
+    if (result.canceled) return;
+
+    try {
+      const scans = await scanFromURLAsync(result.assets[0].uri, ['qr']);
+      if (scans.length > 0) {
+        handleBarcodeScanned({ data: scans[0].data });
+      } else {
+        Toast.show({ type: 'error', text1: 'No QR code found in image' });
+      }
+    } catch (error) {
+      Toast.show({ type: 'error', text1: 'Could not read QR code' });
+    }
+  }, [handleBarcodeScanned]);
+
   const handleCloseModal = useCallback(() => {
     setModalVisible(false);
     // Resume scanning after a short delay
@@ -133,14 +188,17 @@ export default function HomeScreen() {
     }, 1000);
   }, []);
 
-  const handleSaveName = useCallback((newName) => {
-    if (editItem) {
-      const updated = updateScannedCodeName(editItem.id, newName);
-      setScannedData(updated);
-    }
-    setEditNameModalVisible(false);
-    setEditItem(null);
-  }, [editItem]);
+  const handleSaveName = useCallback(
+    (newName) => {
+      if (editItem) {
+        const updated = updateScannedCodeName(editItem.id, newName);
+        setScannedData(updated);
+      }
+      setEditNameModalVisible(false);
+      setEditItem(null);
+    },
+    [editItem]
+  );
 
   const handleCreateQR = useCallback((data, title) => {
     const updated = addScannedCode(data, title);
@@ -240,48 +298,58 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.onBackground }}>
-      <View style={styles.cameraContainer}>
-        <CameraView
-          style={styles.camera}
-          facing="back"
-          onBarcodeScanned={
-            isScanning && appStateVisible === 'active'
-              ? handleBarcodeScanned
-              : undefined
-          }
-          enableTorch={isFlashOn}
-          barcodeScannerSettings={{
-            barcodeTypes: ['qr'],
-          }}
-        />
-        <View style={styles.overlay} pointerEvents="none">
-          <View style={styles.scanFrame} />
-        </View>
+      <GestureDetector gesture={pinchGesture}>
+        <View style={styles.cameraContainer}>
+          <CameraView
+            style={styles.camera}
+            facing="back"
+            zoom={zoom}
+            onBarcodeScanned={
+              isScanning && appStateVisible === 'active'
+                ? handleBarcodeScanned
+                : undefined
+            }
+            enableTorch={isFlashOn}
+            barcodeScannerSettings={{
+              barcodeTypes: ['qr'],
+            }}
+          />
+          <View style={styles.overlay} pointerEvents="none">
+            <View style={styles.scanFrame} />
+          </View>
 
-        {/* Flash Button */}
-        <View style={styles.controls}>
-          <TouchableOpacity
-            style={[
-              styles.controlButton,
-              isFlashOn && styles.controlButtonActive,
-            ]}
-            onPress={() => setIsFlashOn(!isFlashOn)}
-          >
-            <Ionicons
-              name={isFlashOn ? 'flash' : 'flash-off'}
-              size={24}
-              color="white"
-            />
-          </TouchableOpacity>
+          {/* Flash / Gallery / Create Buttons */}
+          <View style={styles.controls}>
+            <TouchableOpacity
+              style={[
+                styles.controlButton,
+                isFlashOn && styles.controlButtonActive,
+              ]}
+              onPress={() => setIsFlashOn(!isFlashOn)}
+            >
+              <Ionicons
+                name={isFlashOn ? 'flash' : 'flash-off'}
+                size={24}
+                color="white"
+              />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.controlButton}
-            onPress={() => setCreateQRModalVisible(true)}
-          >
-            <Ionicons name="add" size={24} color="white" />
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.controlButton}
+              onPress={handlePickFromGallery}
+            >
+              <Ionicons name="images-outline" size={24} color="white" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.controlButton}
+              onPress={() => setCreateQRModalVisible(true)}
+            >
+              <Ionicons name="add" size={24} color="white" />
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
+      </GestureDetector>
 
       <BottomSheet ref={bottomSheetRef} index={0} snapPoints={snapPoints}>
         <BottomSheetFlatList
@@ -290,7 +358,11 @@ export default function HomeScreen() {
           renderItem={({ item }) => (
             <ListItem
               title={item.title || item.data}
-              subtitle={item.title ? item.data : new Date(item.date).toLocaleTimeString()}
+              subtitle={
+                item.title
+                  ? item.data
+                  : new Date(item.date).toLocaleTimeString()
+              }
               left={
                 <Ionicons
                   name="qr-code-outline"

@@ -26,7 +26,16 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "We need access to your camera to scan QR codes and barcodes."
+          "cameraPermission": "We need access to your camera to scan QR codes and barcodes.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "We need access to your photos to scan a QR code from an image.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ],
       [
@@ -40,7 +49,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "##fdfefd",
+          "backgroundColor": "#fdfefd",
           "image": "./assets/icon.png",
           "imageWidth": 200
         }
@@ -69,7 +78,9 @@
             "assets/fonts/montserrat/Montserrat-ThinItalic.ttf"
           ]
         }
-      ]
+      ],
+      "expo-localization",
+      "expo-web-browser"
     ]
   }
 }
