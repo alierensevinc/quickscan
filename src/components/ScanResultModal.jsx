@@ -1,9 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useCallback, useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BannerAdSize } from 'react-native-google-mobile-ads';
 
+import AdBanner from './AdBanner';
 import Button from './Button';
 import ModalCard from './ModalCard';
+import { AD_UNIT_IDS } from '../config/ads';
 import { useTheme } from '../context/ThemeContext';
 import { parseQR } from '../utils/parseQR';
 import { copyToClipboard, openExternalUrl } from '../utils/qrActions';
@@ -98,6 +101,14 @@ const ScanResultModal = ({ visible, data, onClose }) => {
           </View>
         )}
       </View>
+
+      {visible && (
+        <AdBanner
+          unitId={AD_UNIT_IDS.SCAN_RESULT_BANNER}
+          size={BannerAdSize.MEDIUM_RECTANGLE}
+          style={[styles.adSection, { borderTopColor: colors.border }]}
+        />
+      )}
     </ModalCard>
   );
 };
@@ -129,8 +140,8 @@ const styles = StyleSheet.create({
   },
   content: {
     borderRadius: 8,
-    marginBottom: 20,
-    maxHeight: 200,
+    marginBottom: 16,
+    maxHeight: 160,
   },
   contentInner: {
     padding: 16,
@@ -152,6 +163,12 @@ const styles = StyleSheet.create({
   },
   buttonWrapper: {
     flex: 1,
+  },
+  adSection: {
+    marginTop: 16,
+    paddingTop: 14,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    alignItems: 'center',
   },
 });
 

@@ -17,9 +17,11 @@ import React, {
   useState,
 } from 'react';
 import { AppState, Share, StyleSheet, Text, View } from 'react-native';
+import { BannerAdSize } from 'react-native-google-mobile-ads';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
+import AdBanner from '../components/AdBanner';
 import Button from '../components/Button';
 import CameraScanner from '../components/CameraScanner';
 import CreateQRModal from '../components/CreateQRModal';
@@ -30,7 +32,10 @@ import ListItem from '../components/ListItem';
 import ScanResultModal from '../components/ScanResultModal';
 import SearchBar from '../components/SearchBar';
 import ShareQRModal from '../components/ShareQRModal';
+import { AD_UNIT_IDS } from '../config/ads';
+import { useAds } from '../context/AdsContext';
 import { useTheme } from '../context/ThemeContext';
+import { useInterstitialAd } from '../hooks/useInterstitialAd';
 import { useScanHistory } from '../hooks/useScanHistory';
 import { parseQR } from '../utils/parseQR';
 import {
@@ -74,7 +79,9 @@ export default function HomeScreen() {
   const navigation = useNavigation();
   const isFocused = useIsFocused();
   const { colors, isDark } = useTheme();
+  const { startAdFlow } = useAds();
   const [permission, requestPermission] = useCameraPermissions();
+  const { isShowingAd, maybeShowInterstitial } = useInterstitialAd();
   const {
     scannedData,
     visibleData,
@@ -110,6 +117,12 @@ export default function HomeScreen() {
   const snapPoints = useMemo(() => ['30%', '50%'], []);
 
   useEffect(() => {
+    if (permission && (permission.granted || !permission.canAskAgain)) {
+      startAdFlow();
+    }
+  }, [permission, startAdFlow]);
+
+  useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextAppState) => {
       if (
         appStateRef.current.match(/inactive|background/) &&
@@ -131,6 +144,17 @@ export default function HomeScreen() {
       if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
       if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
     };
+  }, []);
+
+  const scheduleResumeScanning = useCallback(() => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      isLockedRef.current = false;
+      if (appStateRef.current === 'active') {
+        setIsScanning(true);
+      }
+      resumeTimerRef.current = null;
+    }, 1000);
   }, []);
 
   const handleBarcodeScanned = useCallback(
@@ -180,19 +204,11 @@ export default function HomeScreen() {
     }
   }, [handleBarcodeScanned]);
 
-  const handleCloseModal = useCallback(() => {
+  const handleCloseModal = useCallback(async () => {
     setModalVisible(false);
-    recordScanAndMaybeRequestReview();
-
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    resumeTimerRef.current = setTimeout(() => {
-      isLockedRef.current = false;
-      if (appStateRef.current === 'active') {
-        setIsScanning(true);
-      }
-      resumeTimerRef.current = null;
-    }, 1000);
-  }, []);
+    const reviewShown = await recordScanAndMaybeRequestReview();
+    maybeShowInterstitial(scheduleResumeScanning, { skip: reviewShown });
+  }, [maybeShowInterstitial, scheduleResumeScanning]);
 
   const handleOpenSettings = useCallback(() => {
     navigation.navigate('Settings');
@@ -212,8 +228,9 @@ export default function HomeScreen() {
       setCreateQRModalVisible(false);
       triggerSuccessHaptic();
       bottomSheetRef.current?.snapToIndex(1);
+      maybeShowInterstitial();
     },
-    [addScan]
+    [addScan, maybeShowInterstitial]
   );
 
   const handleSaveName = useCallback(
@@ -298,6 +315,7 @@ export default function HomeScreen() {
   const isCameraActive =
     isFocused &&
     isScanning &&
+    !isShowingAd &&
     appStateVisible === 'active' &&
     !modalVisible &&
     !createQRModalVisible &&
@@ -331,60 +349,75 @@ export default function HomeScreen() {
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.cameraBg }]}
+      edges={['top', 'bottom']}
     >
       <StatusBar style="light" />
-      <CameraScanner
-        isActive={isCameraActive}
-        onBarcodeScanned={handleBarcodeScanned}
-        onPickFromGallery={handlePickFromGallery}
-        onCreateQR={handleOpenCreateModal}
-        onOpenSettings={handleOpenSettings}
-      />
-
-      <BottomSheet
-        ref={bottomSheetRef}
-        index={0}
-        snapPoints={snapPoints}
-        keyboardBehavior="extend"
-        backgroundStyle={{ backgroundColor: colors.surface }}
-        handleIndicatorStyle={{ backgroundColor: colors.placeholder }}
-      >
-        {scannedData.length > 0 && (
-          <View style={styles.searchContainer}>
-            <SearchBar
-              value={query}
-              onChangeText={setQuery}
-              onClear={clearQuery}
-              placeholder="Search history"
-              InputComponent={BottomSheetTextInput}
-            />
-          </View>
-        )}
-
-        <BottomSheetFlatList
-          data={visibleData}
-          keyboardShouldPersistTaps="handled"
-          keyExtractor={keyExtractor}
-          renderItem={renderItem}
-          style={styles.list}
-          contentContainerStyle={styles.listContent}
-          ListEmptyComponent={
-            query ? (
-              <EmptyState
-                title="No Results"
-                description={`Nothing matches "${query}".`}
-                icon="search-outline"
-              />
-            ) : (
-              <EmptyState
-                title="No Codes Scanned"
-                description="Point the camera at a QR code to start scanning."
-                icon="qr-code-outline"
-              />
-            )
-          }
+      <View style={styles.mainContent}>
+        <CameraScanner
+          isActive={isCameraActive}
+          onBarcodeScanned={handleBarcodeScanned}
+          onPickFromGallery={handlePickFromGallery}
+          onCreateQR={handleOpenCreateModal}
+          onOpenSettings={handleOpenSettings}
         />
-      </BottomSheet>
+
+        <BottomSheet
+          ref={bottomSheetRef}
+          index={0}
+          snapPoints={snapPoints}
+          keyboardBehavior="extend"
+          backgroundStyle={{ backgroundColor: colors.surface }}
+          handleIndicatorStyle={{ backgroundColor: colors.placeholder }}
+        >
+          {scannedData.length > 0 && (
+            <View style={styles.searchContainer}>
+              <SearchBar
+                value={query}
+                onChangeText={setQuery}
+                onClear={clearQuery}
+                placeholder="Search history"
+                InputComponent={BottomSheetTextInput}
+              />
+            </View>
+          )}
+
+          <BottomSheetFlatList
+            data={visibleData}
+            keyboardShouldPersistTaps="handled"
+            keyExtractor={keyExtractor}
+            renderItem={renderItem}
+            style={styles.list}
+            contentContainerStyle={styles.listContent}
+            ListEmptyComponent={
+              query ? (
+                <EmptyState
+                  title="No Results"
+                  description={`Nothing matches "${query}".`}
+                  icon="search-outline"
+                />
+              ) : (
+                <EmptyState
+                  title="No Codes Scanned"
+                  description="Point the camera at a QR code to start scanning."
+                  icon="qr-code-outline"
+                />
+              )
+            }
+          />
+        </BottomSheet>
+      </View>
+
+      <AdBanner
+        unitId={AD_UNIT_IDS.HOME_BANNER}
+        size={BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER}
+        style={[
+          styles.bannerFooter,
+          {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+          },
+        ]}
+      />
 
       <ScanResultModal
         visible={modalVisible}
@@ -425,6 +458,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  mainContent: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -451,7 +487,11 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 32,
     paddingTop: 8,
-    paddingBottom: 32,
+    paddingBottom: 40,
     minHeight: '100%',
+  },
+  bannerFooter: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: 6,
   },
 });

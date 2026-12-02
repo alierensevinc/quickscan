@@ -1,25 +1,14 @@
 {
   "name": "qr-code-scanner",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "main": "index.js",
   "scripts": {
-    "ios": "expo run:ios --configuration Release",
+    "xcode": "open ios/QRCodeScanner.xcworkspace",
     "ios:device": "expo run:ios --device --configuration Release",
-    "ios:dev": "expo run:ios --device",
-    "ios:xcode": "open ios/QRCodeScanner.xcworkspace",
-    "ios:prebuild": "expo prebuild --platform ios",
-    "ios:prebuild:clean": "expo prebuild --platform ios --clean",
-    "ios:fresh": "expo prebuild --platform ios --clean && expo run:ios --device --configuration Release",
-    "ios:build:prod": "NODE_ENV=production eas build --profile production --platform ios",
-    "ios:submit": "eas submit -p ios --latest",
-    "android": "expo run:android --variant release",
-    "android:prebuild": "expo prebuild --platform android",
-    "android:prebuild:clean": "expo prebuild --platform android --clean",
-    "start": "expo start",
-    "start:clean": "expo start --clear",
+    "ios:prebuild": "expo prebuild --platform ios --clean",
+    "check": "node scripts/check-parseQR.mjs",
     "lint": "eslint .",
-    "format": "prettier --write .",
-    "check": "node scripts/check-parseQR.mjs"
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -40,6 +29,7 @@
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-google-mobile-ads": "^17.4.0",
     "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "^0.37.2",
     "react-native-qrcode-skia": "^0.4.0",

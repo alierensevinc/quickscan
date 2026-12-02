@@ -12,6 +12,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
+import { AdsProvider } from '@context/AdsContext';
 import { ThemeProvider, useTheme } from '@context/ThemeContext';
 import HomeScreen from '@screens/HomeScreen';
 import OnboardingScreen from '@screens/OnboardingScreen';
@@ -70,9 +71,11 @@ export default function App() {
     <GestureHandlerRootView style={styles.root} onLayout={onLayoutRootView}>
       <ThemeProvider>
         <SafeAreaProvider>
-          <BottomSheetModalProvider>
-            <AppNavigator />
-          </BottomSheetModalProvider>
+          <AdsProvider>
+            <BottomSheetModalProvider>
+              <AppNavigator />
+            </BottomSheetModalProvider>
+          </AdsProvider>
         </SafeAreaProvider>
       </ThemeProvider>
       <Toast />

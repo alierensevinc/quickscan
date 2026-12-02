@@ -9,6 +9,8 @@ export const STORAGE_KEYS = {
   HAPTICS_ENABLED: 'haptics_enabled',
   SCAN_COUNT: 'scan_count',
   REVIEW_REQUESTED: 'review_requested',
+  AD_ACTION_COUNT: 'ad_action_count',
+  LAST_INTERSTITIAL_AT: 'last_interstitial_at',
 };
 
 const VALID_THEME_PREFERENCES = new Set(['system', 'light', 'dark']);
@@ -63,6 +65,24 @@ export const hasRequestedReview = () => {
 
 export const setReviewRequested = (value) => {
   storage.set(STORAGE_KEYS.REVIEW_REQUESTED, Boolean(value));
+};
+
+export const getAdActionCount = () => {
+  return storage.getNumber(STORAGE_KEYS.AD_ACTION_COUNT) ?? 0;
+};
+
+export const incrementAdActionCount = () => {
+  const next = getAdActionCount() + 1;
+  storage.set(STORAGE_KEYS.AD_ACTION_COUNT, next);
+  return next;
+};
+
+export const getLastInterstitialAt = () => {
+  return storage.getNumber(STORAGE_KEYS.LAST_INTERSTITIAL_AT) ?? 0;
+};
+
+export const setLastInterstitialAt = (timestamp) => {
+  storage.set(STORAGE_KEYS.LAST_INTERSTITIAL_AT, timestamp);
 };
 
 export const getScannedCodes = () => {

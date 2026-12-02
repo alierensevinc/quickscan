@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
 import appConfig from '../../app.json';
+import { useAds } from '../context/AdsContext';
 import { useTheme } from '../context/ThemeContext';
 import { triggerSuccessHaptic } from '../utils/qrActions';
 import {
@@ -36,6 +37,7 @@ const THEME_OPTIONS = [
 export default function SettingsScreen() {
   const navigation = useNavigation();
   const { colors, isDark, themePreference, setThemePreference } = useTheme();
+  const { canShowPrivacyOptions, openPrivacyOptions } = useAds();
   const [hapticsOn, setHapticsOn] = useState(() => isHapticsEnabled());
   const [historyCount, setHistoryCount] = useState(
     () => getScannedCodes().length
@@ -258,6 +260,35 @@ export default function SettingsScreen() {
               color={colors.placeholder}
             />
           </TouchableOpacity>
+
+          {canShowPrivacyOptions && (
+            <TouchableOpacity
+              style={[
+                styles.row,
+                styles.rowDivider,
+                { borderBottomColor: colors.border },
+              ]}
+              onPress={openPrivacyOptions}
+              accessibilityRole="button"
+            >
+              <View style={styles.rowLeft}>
+                <Ionicons
+                  name="shield-checkmark-outline"
+                  size={22}
+                  color={colors.text}
+                  style={styles.rowIcon}
+                />
+                <Text style={[styles.rowLabel, { color: colors.text }]}>
+                  Ad Privacy Preferences
+                </Text>
+              </View>
+              <Ionicons
+                name="chevron-forward"
+                size={20}
+                color={colors.placeholder}
+              />
+            </TouchableOpacity>
+          )}
 
           <View style={styles.row}>
             <View style={styles.rowLeft}>
