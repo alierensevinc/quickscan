@@ -4,133 +4,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Scan - Fast & Safe QR Scanner</title>
+    <title>Quick Scan — Fast &amp; Safe QR Code Scanner for iPhone</title>
+    <meta name="description"
+        content="Fast, minimal, and safe QR code scanner for iPhone. Scan from camera or photos, get unsafe link warnings, manage local history, and create QR codes.">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="apple-touch-icon" href="assets/icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="antialiased">
+<body class="antialiased bg-white text-[#1d1d1f] selection:bg-[#3b5998]/15 selection:text-[#3b5998]">
 
-    <nav class="fixed w-full z-50 top-0 apple-blur border-b border-gray-100">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
-                    <span class="text-white font-bold text-xs underline decoration-2">QS</span>
-                </div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 apple-blur border-b border-black/[0.06] transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2.5">
+                <img src="assets/icon.png" alt="Quick Scan icon"
+                    class="w-8 h-8 rounded-lg object-cover border border-black/[0.08] shadow-sm">
                 <span class="text-lg font-semibold tracking-tight">Quick Scan</span>
+            </a>
+
+            <div class="hidden sm:flex items-center space-x-8 text-sm text-gray-600">
+                <a href="#features" class="hover:text-[#3b5998] transition-colors">Features</a>
+                <a href="#privacy" class="hover:text-[#3b5998] transition-colors">Privacy</a>
             </div>
+
             <a href="https://apps.apple.com/us/app/quick-scan-safe-qr-scanner/id6758727796"
-                class="bg-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-all">
+                target="_blank" rel="noopener noreferrer"
+                class="bg-[#1d1d1f] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-[#3b5998] transition-colors">
                 Download
             </a>
         </div>
     </nav>
 
-    <section class="pt-32 pb-20 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 gradient-text leading-snug pb-2">
-                Scan QR Codes Instantly & Safely
+    <!-- Header / Hero -->
+    <header class="pt-28 pb-16 px-6 relative">
+        <div class="max-w-3xl mx-auto text-center">
+            <!-- Top App Icon -->
+            <div class="reveal-blur is-visible mb-7 flex justify-center">
+                <img src="assets/icon.png" alt="Quick Scan app icon"
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] object-cover bg-white border border-black/[0.08] shadow-[0_18px_40px_-14px_rgba(59,89,152,0.35)]">
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-5 gradient-text leading-[1.08] pb-1">
+                Scan QR Codes Instantly &amp; Safely
             </h1>
-            <p class="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-                The fastest, most secure way to read barcodes and QR codes. Experience a seamless scanning process
-                directly on your iPhone without compromising your privacy.
+
+            <p class="text-lg md:text-xl text-gray-500 mb-9 max-w-xl mx-auto leading-relaxed">
+                Fast, compact QR code scanning for iPhone — with unsafe link alerts, local history, and native Dark Mode.
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+            <!-- Inline SVG App Store Badge -->
+            <div class="flex justify-center">
                 <a href="https://apps.apple.com/us/app/quick-scan-safe-qr-scanner/id6758727796"
-                    class="transition-transform active:scale-95">
-                    <img src="https://camo.githubusercontent.com/30f50ff4d0d1beb40b71be1f37066725334122311814765ef6045728f96dcce3/68747470733a2f2f646576656c6f7065722e6170706c652e636f6d2f6173736574732f656c656d656e74732f6261646765732f646f776e6c6f61642d6f6e2d7468652d6170702d73746f72652e737667"
-                        alt="Download on App Store" class="h-14">
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Download Quick Scan on the App Store"
+                    class="inline-flex items-center gap-3 bg-black text-white px-6 py-3 rounded-2xl border border-white/15 shadow-lg hover:bg-[#1d1d1f] hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <svg class="w-7 h-7 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z" />
+                    </svg>
+                    <span class="text-left leading-tight">
+                        <span class="block text-[10px] font-medium tracking-wide text-white/80">Download on the</span>
+                        <span class="block text-lg font-semibold tracking-tight -mt-0.5">App Store</span>
+                    </span>
                 </a>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section class="py-24 bg-gray-50 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div class="text-center p-4">
-                    <div
-                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
-                        ⚡️
+    <!-- Features -->
+    <section id="features" class="py-20 bg-[#f5f6fa] px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <circle cx="12" cy="13" r="3" />
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
-                    <p class="text-gray-500 leading-relaxed">Instantly recognize and decode all standard 1D and 2D
-                        barcodes with zero delay.</p>
+                    <h3 class="text-base font-semibold mb-1.5">Camera &amp; Photos</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Scan with zoom and flashlight, or decode QR codes directly from your Photo Library.
+                    </p>
                 </div>
-                <div class="text-center p-4">
-                    <div
-                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
-                        🛡️
+
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3l7 4v5c0 4.5-3 7.75-7 9-4-1.25-7-4.5-7-9V7l7-4z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v4m0 3h.01" />
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">100% Private</h3>
-                    <p class="text-gray-500 leading-relaxed">Your data stays yours. Quick Scan operates entirely
-                        on-device and collects absolutely no personal data.</p>
+                    <h3 class="text-base font-semibold mb-1.5">Unsafe Link Alerts</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Warns you before opening HTTP, shortened, or suspicious URLs.
+                    </p>
                 </div>
-                <div class="text-center p-4">
-                    <div
-                        class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 text-2xl">
-                        ✨
+
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Easy to Use</h3>
-                    <p class="text-gray-500 leading-relaxed">A clean, minimalist interface designed for iPhone. Just
-                        point your camera and let the app do the rest.</p>
+                    <h3 class="text-base font-semibold mb-1.5">Smart Actions</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        One-tap support for links, Wi-Fi passwords, calls, emails, SMS, Maps, and contacts.
+                    </p>
+                </div>
+
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold mb-1.5">Local History &amp; Favorites</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Stored on-device with instant search, deduplication, renaming, and pinned favorites.
+                    </p>
+                </div>
+
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h6m-3-3v6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold mb-1.5">Create &amp; Share QR</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Generate custom-named QR codes and share them right from your iPhone.
+                    </p>
+                </div>
+
+                <div class="reveal-blur feature-card bg-white/90 backdrop-blur-md rounded-2xl p-6 border border-black/[0.05]">
+                    <div class="w-10 h-10 rounded-xl bg-[#3b5998]/10 text-[#3b5998] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold mb-1.5">Native Dark Mode</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Clean SF Pro interface with System, Light, and Dark appearance options.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-24 overflow-hidden px-6">
-        <div class="max-w-[1440px] mx-auto">
-            <h2 class="text-3xl md:text-5xl font-bold text-center mb-16 tracking-tight">Discover the App</h2>
-            <div class="flex overflow-x-auto space-x-6 pb-10 no-scrollbar snap-x snap-mandatory px-6"
-                style="justify-content: safe center;">
-                <div class="flex-shrink-0 w-64 snap-start">
-                    <img src="assets/1.jpeg" alt="App Screen 1"
-                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
-                </div>
-                <div class="flex-shrink-0 w-64 snap-start">
-                    <img src="assets/2.jpeg" alt="App Screen 2"
-                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
-                </div>
-                <div class="flex-shrink-0 w-64 snap-start">
-                    <img src="assets/3.jpeg" alt="App Screen 3"
-                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
-                </div>
-                <div class="flex-shrink-0 w-64 snap-start">
-                    <img src="assets/4.jpeg" alt="App Screen 4"
-                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
-                </div>
-                <div class="flex-shrink-0 w-64 snap-start">
-                    <img src="assets/5.jpeg" alt="App Screen 5"
-                        class="w-full h-auto rounded-3xl shadow-xl border border-gray-200">
-                </div>
+    <!-- Single App Showcase (s.png) -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal-blur showcase-frame rounded-3xl overflow-hidden border border-black/[0.08] shadow-[0_28px_64px_-24px_rgba(59,89,152,0.34)]">
+                <img src="assets/s.png" alt="Quick Scan QR Code Reader on iPhone"
+                    class="w-full h-auto block">
             </div>
         </div>
     </section>
 
-
-
-    <footer class="py-16 bg-white border-t border-gray-100 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
-                <div class="flex items-center space-x-2 mb-4 justify-center md:justify-start">
-                    <div class="w-6 h-6 bg-black rounded flex items-center justify-center">
-                        <span class="text-white font-bold text-[8px] underline decoration-1">QS</span>
-                    </div>
-                    <span class="font-bold">Quick Scan</span>
-                </div>
-                <p class="text-gray-400 text-sm">©2024 Ali Eren Sevinc</p>
+    <!-- Compact Privacy Note -->
+    <section id="privacy" class="pb-20 px-6 bg-white">
+        <div class="reveal-blur max-w-5xl mx-auto bg-[#f5f6fa] rounded-3xl p-8 md:p-10 border border-black/[0.05] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="max-w-2xl">
+                <h2 class="text-xl md:text-2xl font-bold tracking-tight mb-2">Your Scans Stay on Your Device</h2>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    No accounts, no cloud uploads. Quick Scan is free and supported by Google AdMob with full iOS
+                    App Tracking Transparency (ATT) and in-app GDPR privacy controls.
+                </p>
             </div>
-            <div class="flex space-x-8 text-sm text-gray-500">
+            <a href="privacy-policy.html"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3b5998] hover:underline shrink-0">
+                Privacy Policy
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-gray-100 px-6 pb-16">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-2.5">
+                <img src="assets/icon.png" alt="Quick Scan icon"
+                    class="w-6 h-6 rounded-md object-cover border border-black/[0.08]">
+                <span class="font-semibold text-sm">Quick Scan</span>
+                <span class="text-gray-400 text-sm">&middot; &copy; 2026 Ali Eren Sevinc</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
                 <a href="privacy-policy.html" class="hover:text-black transition-colors">Privacy Policy</a>
-                <a href="terms-and-conditions.html" class="hover:text-black transition-colors">Terms and Conditions</a>
+                <a href="terms-and-conditions.html" class="hover:text-black transition-colors">Terms</a>
                 <a href="mailto:sevinc.aeren@gmail.com" class="hover:text-black transition-colors">Contact</a>
             </div>
         </div>
     </footer>
+
+    <div class="scroll-blur-bottom" aria-hidden="true"></div>
+
+    <script>
+        (function () {
+            const navbar = document.getElementById('navbar');
+            const revealEls = document.querySelectorAll('.reveal-blur');
+
+            const onScroll = () => {
+                navbar.classList.toggle('navbar-scrolled', window.scrollY > 12);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+                );
+                revealEls.forEach((el) => {
+                    if (!el.classList.contains('is-visible')) {
+                        observer.observe(el);
+                    }
+                });
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+        })();
+    </script>
 
 </body>
 
