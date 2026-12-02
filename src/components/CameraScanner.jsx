@@ -126,6 +126,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingBottom: '12%',
     backgroundColor: 'transparent',
   },
   scanFrame: {

@@ -8,7 +8,7 @@ import { TestIds } from 'react-native-google-mobile-ads';
  * IMPORTANT — Before archiving for App Store Connect:
  * Change USE_TEST_ADS to false so your live AdMob unit IDs below are served.
  */
-export const USE_TEST_ADS = true;
+export const USE_TEST_ADS = false;
 
 const PRODUCTION_AD_UNITS = {
   ios: {
@@ -17,23 +17,19 @@ const PRODUCTION_AD_UNITS = {
     POST_SCAN_INTERSTITIAL: 'ca-app-pub-4954831375392388/5317429259',
   },
   android: {
-    HOME_BANNER: TestIds.ADAPTIVE_BANNER,
+    HOME_BANNER: TestIds.BANNER,
     SCAN_RESULT_BANNER: TestIds.BANNER,
     POST_SCAN_INTERSTITIAL: TestIds.INTERSTITIAL,
   },
 };
 
 const platformUnits =
-  Platform.OS === 'ios'
-    ? PRODUCTION_AD_UNITS.ios
-    : PRODUCTION_AD_UNITS.android;
+  Platform.OS === 'ios' ? PRODUCTION_AD_UNITS.ios : PRODUCTION_AD_UNITS.android;
 
 const shouldUseTestIds = __DEV__ || USE_TEST_ADS;
 
 export const AD_UNIT_IDS = {
-  HOME_BANNER: shouldUseTestIds
-    ? TestIds.ADAPTIVE_BANNER
-    : platformUnits.HOME_BANNER,
+  HOME_BANNER: shouldUseTestIds ? TestIds.BANNER : platformUnits.HOME_BANNER,
   SCAN_RESULT_BANNER: shouldUseTestIds
     ? TestIds.BANNER
     : platformUnits.SCAN_RESULT_BANNER,

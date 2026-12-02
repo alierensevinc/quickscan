@@ -4,11 +4,7 @@ import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
 
 import { useAds } from '../context/AdsContext';
 
-const AdBanner = ({
-  unitId,
-  size = BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER,
-  style,
-}) => {
+const AdBanner = ({ unitId, size = BannerAdSize.BANNER, style }) => {
   const { adsReady, nonPersonalizedOnly } = useAds();
   const [hasFailed, setHasFailed] = useState(false);
 

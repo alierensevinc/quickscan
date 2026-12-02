@@ -58,7 +58,10 @@ const ScanResultModal = ({ visible, data, onClose }) => {
       )}
 
       <ScrollView
-        style={[styles.content, { backgroundColor: colors.background }]}
+        style={[
+          styles.content,
+          { backgroundColor: colors.background, borderColor: colors.border },
+        ]}
         contentContainerStyle={styles.contentInner}
       >
         <Text style={[styles.label, { color: colors.placeholder }]}>
@@ -105,7 +108,7 @@ const ScanResultModal = ({ visible, data, onClose }) => {
       {visible && (
         <AdBanner
           unitId={AD_UNIT_IDS.SCAN_RESULT_BANNER}
-          size={BannerAdSize.MEDIUM_RECTANGLE}
+          size={BannerAdSize.BANNER}
           style={[styles.adSection, { borderTopColor: colors.border }]}
         />
       )}
@@ -139,21 +142,25 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   content: {
-    borderRadius: 8,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
     marginBottom: 16,
-    maxHeight: 160,
+    maxHeight: 180,
   },
   contentInner: {
     padding: 16,
   },
   label: {
     fontSize: 12,
-    marginBottom: 8,
+    marginBottom: 6,
     textAlign: 'center',
     fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
   },
   dataText: {
     fontSize: 16,
+    lineHeight: 22,
     textAlign: 'center',
   },
   actions: {
@@ -165,7 +172,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   adSection: {
-    marginTop: 16,
+    marginTop: 18,
     paddingTop: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',

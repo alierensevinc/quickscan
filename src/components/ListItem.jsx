@@ -21,11 +21,12 @@ const ListItem = ({
       style={({ pressed }) => [
         styles.container,
         {
-          padding: spacing.m,
+          paddingVertical: 12,
+          paddingHorizontal: 4,
           backgroundColor: colors.surface,
-          borderBottomWidth: divider ? 1 : 0,
-          borderBottomColor: colors.disabled,
-          opacity: pressed && onPress ? 0.7 : 1,
+          borderBottomWidth: divider ? StyleSheet.hairlineWidth : 0,
+          borderBottomColor: colors.border,
+          opacity: pressed && onPress ? 0.65 : 1,
         },
         style,
       ]}

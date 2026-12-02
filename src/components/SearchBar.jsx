@@ -19,22 +19,21 @@ const SearchBar = ({
       style={[
         styles.container,
         {
-          backgroundColor: colors.surface,
-          borderRadius: spacing.s,
-          paddingHorizontal: spacing.s,
-          borderColor: colors.disabled,
+          backgroundColor: colors.background,
+          borderRadius: 12,
+          paddingHorizontal: 12,
         },
         style,
       ]}
     >
-      <Ionicons name="search" size={20} color={colors.placeholder} />
+      <Ionicons name="search" size={18} color={colors.placeholder} />
       <InputComponent
         style={[
           styles.input,
           {
             marginLeft: spacing.s,
             color: colors.text,
-            fontSize: typography.sizes.body,
+            fontSize: typography.sizes.subhead,
           },
         ]}
         value={value}
@@ -48,7 +47,7 @@ const SearchBar = ({
           accessibilityRole="button"
           accessibilityLabel="Clear search"
         >
-          <Ionicons name="close-circle" size={20} color={colors.placeholder} />
+          <Ionicons name="close-circle" size={18} color={colors.placeholder} />
         </TouchableOpacity>
       )}
     </View>
@@ -59,8 +58,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 48,
-    borderWidth: 1,
+    height: 40,
   },
   input: {
     flex: 1,

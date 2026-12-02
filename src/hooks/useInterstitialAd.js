@@ -92,7 +92,8 @@ export function useInterstitialAd() {
 
       const now = Date.now();
       const lastShown = getLastInterstitialAt();
-      const meetsMinActions = count >= INTERSTITIAL_RULES.MIN_ACTIONS_BEFORE_FIRST;
+      const meetsMinActions =
+        count >= INTERSTITIAL_RULES.MIN_ACTIONS_BEFORE_FIRST;
       const meetsCadence =
         count % INTERSTITIAL_RULES.SHOW_EVERY_N_ACTIONS === 0;
       const meetsCooldown = now - lastShown >= INTERSTITIAL_RULES.COOLDOWN_MS;

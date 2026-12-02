@@ -113,7 +113,14 @@
         }
       ],
       "expo-status-bar",
-      "./plugins/withReleaseLaunchScheme"
+      "./plugins/withReleaseLaunchScheme",
+      "./plugins/withDisableExplicitModules",
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "This allows Quick Scan to show more relevant ads. If you decline, you will still see non-personalized ads."
+        }
+      ]
     ]
   }
 }

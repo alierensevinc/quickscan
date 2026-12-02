@@ -18,7 +18,10 @@ import React, {
 } from 'react';
 import { AppState, Share, StyleSheet, Text, View } from 'react-native';
 import { BannerAdSize } from 'react-native-google-mobile-ads';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
 import AdBanner from '../components/AdBanner';
@@ -62,10 +65,11 @@ const HistoryItem = memo(({ item, iconColor, onPress }) => {
       left={
         <Ionicons
           name={item.favorite ? 'star' : 'qr-code-outline'}
-          size={24}
+          size={22}
           color={iconColor}
         />
       }
+      divider
       onPress={handlePress}
     />
   );
@@ -78,8 +82,9 @@ const keyExtractor = (item) => item.id;
 export default function HomeScreen() {
   const navigation = useNavigation();
   const isFocused = useIsFocused();
+  const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
-  const { startAdFlow } = useAds();
+  const { adsReady, startAdFlow } = useAds();
   const [permission, requestPermission] = useCameraPermissions();
   const { isShowingAd, maybeShowInterstitial } = useInterstitialAd();
   const {
@@ -114,7 +119,7 @@ export default function HomeScreen() {
   const resumeTimerRef = useRef(null);
   const actionTimerRef = useRef(null);
 
-  const snapPoints = useMemo(() => ['30%', '50%'], []);
+  const snapPoints = useMemo(() => ['34%', '56%'], []);
 
   useEffect(() => {
     if (permission && (permission.granted || !permission.canAskAgain)) {
@@ -324,9 +329,7 @@ export default function HomeScreen() {
 
   if (!permission) {
     return (
-      <View
-        style={[styles.container, { backgroundColor: colors.cameraBg }]}
-      />
+      <View style={[styles.container, { backgroundColor: colors.cameraBg }]} />
     );
   }
 
@@ -349,7 +352,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.cameraBg }]}
-      edges={['top', 'bottom']}
+      edges={['top']}
     >
       <StatusBar style="light" />
       <View style={styles.mainContent}>
@@ -407,17 +410,26 @@ export default function HomeScreen() {
         </BottomSheet>
       </View>
 
-      <AdBanner
-        unitId={AD_UNIT_IDS.HOME_BANNER}
-        size={BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER}
+      <View
         style={[
           styles.bannerFooter,
           {
             backgroundColor: colors.surface,
-            borderTopColor: colors.border,
+            borderTopColor: adsReady ? colors.border : 'transparent',
+            paddingTop: adsReady ? 6 : 0,
+            paddingBottom: Math.max(insets.bottom, 6),
           },
         ]}
-      />
+      >
+        {adsReady && modalVisible ? (
+          <View style={styles.bannerPlaceholder} />
+        ) : (
+          <AdBanner
+            unitId={AD_UNIT_IDS.HOME_BANNER}
+            size={BannerAdSize.BANNER}
+          />
+        )}
+      </View>
 
       <ScanResultModal
         visible={modalVisible}
@@ -477,21 +489,25 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   searchContainer: {
-    paddingHorizontal: 32,
-    paddingTop: 12,
-    paddingBottom: 8,
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 6,
   },
   list: {
     flex: 1,
   },
   listContent: {
-    paddingHorizontal: 32,
-    paddingTop: 8,
-    paddingBottom: 40,
+    paddingHorizontal: 20,
+    paddingTop: 4,
+    paddingBottom: 24,
     minHeight: '100%',
   },
   bannerFooter: {
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 6,
+    alignItems: 'center',
+  },
+  bannerPlaceholder: {
+    height: 50,
   },
 });
