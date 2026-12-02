@@ -1,6 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import React, { memo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import Button from './Button';
 import { useTheme } from '../context/ThemeContext';
@@ -13,43 +13,45 @@ const EmptyState = ({
   onAction,
   style,
 }) => {
-  const theme = useTheme();
-
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        container: {
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: theme.spacing.xl,
-        },
-        title: {
-          color: theme.colors.text,
-          fontSize: theme.typography.sizes.title,
-          fontWeight: theme.typography.weights.bold,
-          marginTop: theme.spacing.m,
-          textAlign: 'center',
-        },
-        description: {
-          color: theme.colors.placeholder,
-          fontSize: theme.typography.sizes.body,
-          marginTop: theme.spacing.s,
-          marginBottom: theme.spacing.l,
-          textAlign: 'center',
-        },
-      }),
-    [theme]
-  );
+  const { colors, spacing, typography } = useTheme();
 
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, { padding: spacing.xl }, style]}>
       <Ionicons
         name={icon || 'file-tray-outline'}
         size={64}
-        color={theme.colors.disabled}
+        color={colors.disabled}
       />
-      {title && <Text style={styles.title}>{title}</Text>}
-      {description && <Text style={styles.description}>{description}</Text>}
+      {title && (
+        <Text
+          style={[
+            styles.text,
+            {
+              color: colors.text,
+              fontSize: typography.sizes.title,
+              fontWeight: typography.weights.bold,
+              marginTop: spacing.m,
+            },
+          ]}
+        >
+          {title}
+        </Text>
+      )}
+      {description && (
+        <Text
+          style={[
+            styles.text,
+            {
+              color: colors.placeholder,
+              fontSize: typography.sizes.body,
+              marginTop: spacing.s,
+              marginBottom: spacing.l,
+            },
+          ]}
+        >
+          {description}
+        </Text>
+      )}
       {actionLabel && onAction && (
         <Button title={actionLabel} onPress={onAction} variant="outline" />
       )}
@@ -57,4 +59,14 @@ const EmptyState = ({
   );
 };
 
-export default EmptyState;
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    textAlign: 'center',
+  },
+});
+
+export default memo(EmptyState);

@@ -1,5 +1,72 @@
 // Detects what a scanned QR contains and which action fits it.
-// Returns { type, label, display, action?: { title, icon, url }, copy?: { title, value } }
+// Returns { type, label, display, warning?, action?: { title, icon, url }, copy?: { title, value } }
+
+const SHORTENER_DOMAINS = new Set([
+  'bit.ly',
+  'tinyurl.com',
+  't.co',
+  'goo.gl',
+  'ow.ly',
+  'is.gd',
+  'buff.ly',
+  'rebrand.ly',
+  'cutt.ly',
+  'shorturl.at',
+  'rb.gy',
+  'tiny.cc',
+  'lnkd.in',
+  'qr.ae',
+  's.id',
+  'v.gd',
+  'clck.ru',
+]);
+
+const IPV4_REGEX = /^\d{1,3}(\.\d{1,3}){3}$/;
+
+const isShortenedHost = (hostname) => {
+  const host = hostname.toLowerCase();
+  if (SHORTENER_DOMAINS.has(host)) return true;
+  for (const domain of SHORTENER_DOMAINS) {
+    if (host.endsWith(`.${domain}`)) return true;
+  }
+  return false;
+};
+
+const analyzeUrlSafety = (rawUrl) => {
+  let hostname = rawUrl;
+  const reasons = [];
+
+  try {
+    const parsed = new URL(rawUrl);
+    hostname = parsed.hostname;
+
+    if (parsed.protocol === 'http:') {
+      reasons.push('Unencrypted HTTP connection');
+    }
+
+    if (isShortenedHost(hostname)) {
+      reasons.push('Shortened link (final destination is hidden)');
+    }
+
+    if (IPV4_REGEX.test(hostname) || hostname.toLowerCase().includes('xn--')) {
+      reasons.push('Suspicious host address');
+    }
+  } catch {
+    reasons.push('Malformed URL');
+  }
+
+  return {
+    hostname,
+    warning:
+      reasons.length > 0
+        ? {
+            hostname,
+            reason: reasons.join(' • '),
+            reasons,
+          }
+        : null,
+  };
+};
 
 // Reads `KEY:value;` fields used by WIFI:, MECARD:, MATMSG: (\; escapes a semicolon)
 const field = (data, key) => {
@@ -20,11 +87,18 @@ const contact = (name, phone, email) => ({
   ...(phone
     ? { action: { title: 'Call', icon: 'call-outline', url: `tel:${phone}` } }
     : email
-      ? { action: { title: 'Email', icon: 'mail-outline', url: `mailto:${email}` } }
+      ? {
+          action: {
+            title: 'Email',
+            icon: 'mail-outline',
+            url: `mailto:${email}`,
+          },
+        }
       : {}),
 });
 
-export const parseQR = (data = '') => {
+export const parseQR = (rawData = '') => {
+  const data = typeof rawData === 'string' ? rawData : '';
   const upper = data.toUpperCase();
 
   if (upper.startsWith('WIFI:')) {
@@ -39,14 +113,12 @@ export const parseQR = (data = '') => {
   }
 
   if (/^https?:\/\//i.test(data)) {
-    let hostname = data;
-    try {
-      hostname = new URL(data).hostname;
-    } catch {}
+    const { hostname, warning } = analyzeUrlSafety(data);
     return {
       type: 'URL',
       label: `Link to: ${hostname}`,
       display: data,
+      ...(warning ? { warning } : {}),
       action: { title: 'Open', icon: 'open-outline', url: data },
     };
   }
@@ -55,10 +127,14 @@ export const parseQR = (data = '') => {
     const url = upper.startsWith('MAILTO:')
       ? data
       : `mailto:${field(data, 'TO')}?subject=${encodeURIComponent(field(data, 'SUB'))}&body=${encodeURIComponent(field(data, 'BODY'))}`;
+    let recipient = url.slice(7).split('?')[0];
+    try {
+      recipient = decodeURIComponent(recipient);
+    } catch {}
     return {
       type: 'EMAIL',
       label: 'Email',
-      display: decodeURIComponent(url.slice(7).split('?')[0]),
+      display: recipient,
       action: { title: 'Email', icon: 'mail-outline', url },
     };
   }
@@ -73,7 +149,9 @@ export const parseQR = (data = '') => {
   }
 
   if (upper.startsWith('SMSTO:') || upper.startsWith('SMS:')) {
-    const [number = '', ...body] = data.replace(/^smsto:|^sms:/i, '').split(':');
+    const [number = '', ...body] = data
+      .replace(/^smsto:|^sms:/i, '')
+      .split(':');
     const message = body.join(':');
     return {
       type: 'SMS',

@@ -1,16 +1,18 @@
-import React, { useCallback } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useCameraPermissions } from 'expo-camera';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
+import { useCameraPermissions } from 'expo-camera';
+// eslint-disable-next-line import/namespace
+import { StatusBar } from 'expo-status-bar';
+import React, { useCallback } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Button from '../components/Button';
 import { useTheme } from '../context/ThemeContext';
 import { setOnboardingCompleted } from '../utils/storage';
 
 export default function OnboardingScreen() {
-  const { colors, spacing, typography } = useTheme();
+  const { colors, isDark } = useTheme();
   const [permission, requestPermission] = useCameraPermissions();
   const navigation = useNavigation();
 
@@ -18,8 +20,6 @@ export default function OnboardingScreen() {
     if (!permission?.granted) {
       await requestPermission();
     }
-    // Regardless of permission result (even if denied), we proceed.
-    // HomeScreen handles the "denied" state if needed, or user can fix in settings.
     setOnboardingCompleted(true);
     navigation.replace('Home');
   }, [permission, requestPermission, navigation]);
@@ -28,6 +28,7 @@ export default function OnboardingScreen() {
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background }]}
     >
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <View style={styles.content}>
         <View style={styles.iconContainer}>
           <Ionicons
@@ -42,16 +43,18 @@ export default function OnboardingScreen() {
         </Text>
 
         <Text style={[styles.description, { color: colors.placeholder }]}>
-          Fast and easy QR code scanner. Keep track of your scans
-          and share them instantly.
+          Fast and easy QR code scanner. Keep track of your scans and share them
+          instantly.
         </Text>
 
-        <View style={styles.permissionInfo}>
+        <View
+          style={[styles.permissionInfo, { backgroundColor: colors.surface }]}
+        >
           <Ionicons
             name="camera-outline"
             size={24}
             color={colors.text}
-            style={{ marginRight: 10 }}
+            style={styles.permissionIcon}
           />
           <Text style={[styles.permissionText, { color: colors.text }]}>
             We need camera access to scan codes.
@@ -99,9 +102,11 @@ const styles = StyleSheet.create({
   permissionInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(128,128,128, 0.1)',
     padding: 16,
     borderRadius: 12,
+  },
+  permissionIcon: {
+    marginRight: 10,
   },
   permissionText: {
     fontSize: 14,

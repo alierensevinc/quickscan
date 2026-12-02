@@ -1,112 +1,58 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Modal,
-  TouchableOpacity,
-  Linking,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import React, { useCallback, useMemo } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import QRCode from 'react-native-qrcode-skia';
 
+import ModalCard from './ModalCard';
 import { useTheme } from '../context/ThemeContext';
+import { parseQR } from '../utils/parseQR';
+import { openExternalUrl } from '../utils/qrActions';
 
 const ShareQRModal = ({ visible, data, title, onClose }) => {
   const { colors } = useTheme();
+  const parsed = useMemo(() => parseQR(data), [data]);
+  const isUrl = parsed.type === 'URL';
 
-  const isUrl = data?.startsWith('http://') || data?.startsWith('https://');
-
-  const handleLinkPress = async () => {
+  const handleLinkPress = useCallback(() => {
     if (isUrl) {
-      try {
-        await Linking.openURL(data);
-      } catch (e) {
-        console.error('Failed to open URL', e);
-      }
+      openExternalUrl(data, parsed.warning);
     }
-  };
+  }, [isUrl, data, parsed.warning]);
 
   return (
-    <Modal
+    <ModalCard
       visible={visible}
-      transparent
-      animationType="fade"
-      onRequestClose={onClose}
+      title={title || 'Share QR Code'}
+      onClose={onClose}
     >
-      <View style={[styles.overlay, { backgroundColor: 'rgba(0,0,0,0.6)' }]}>
-        <View style={[styles.container, { backgroundColor: colors.surface }]}>
-          <View style={styles.header}>
-            <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-              {title || 'Share QR Code'}
-            </Text>
-            <TouchableOpacity onPress={onClose}>
-              <Ionicons name="close" size={24} color={colors.text} />
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.qrContainer}>
-            {data ? (
-              <QRCode
-                value={data}
-                size={220}
-                color="#000"
-                backgroundColor="#fff"
-              />
-            ) : null}
-          </View>
-
-          <TouchableOpacity onPress={handleLinkPress} disabled={!isUrl}>
-            <Text
-              style={[
-                styles.dataText,
-                { color: isUrl ? colors.primary : colors.text },
-                isUrl && { textDecorationLine: 'underline' }
-              ]}
-              numberOfLines={3}
-              ellipsizeMode="tail"
-            >
-              {data}
-            </Text>
-          </TouchableOpacity>
-        </View>
+      <View style={styles.qrContainer}>
+        {data ? (
+          <QRCode value={data} size={220} color="#000" backgroundColor="#fff" />
+        ) : null}
       </View>
-    </Modal>
+
+      <TouchableOpacity onPress={handleLinkPress} disabled={!isUrl}>
+        <Text
+          style={[
+            styles.dataText,
+            { color: isUrl ? colors.primary : colors.text },
+            isUrl && styles.linkText,
+          ]}
+          numberOfLines={3}
+          ellipsizeMode="tail"
+        >
+          {data}
+        </Text>
+      </TouchableOpacity>
+    </ModalCard>
   );
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  container: {
-    width: '100%',
-    borderRadius: 16,
-    padding: 24,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
   qrContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: '#fff', // QR codes often need a white background to scan well
+    backgroundColor: '#fff',
     borderRadius: 12,
     marginBottom: 20,
   },
@@ -114,6 +60,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     opacity: 0.7,
+  },
+  linkText: {
+    textDecorationLine: 'underline',
   },
 });
 

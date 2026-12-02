@@ -1,117 +1,87 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { NavigationContainer } from '@react-navigation/native';
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import * as Font from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-// eslint-disable-next-line import/namespace
-import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
-import './src/i18n';
-import { QueryProvider } from '@context/QueryProvider';
 import { ThemeProvider, useTheme } from '@context/ThemeContext';
 import HomeScreen from '@screens/HomeScreen';
-import OnboardingScreen from './src/screens/OnboardingScreen';
-import { isOnboardingCompleted } from './src/utils/storage';
+import OnboardingScreen from '@screens/OnboardingScreen';
+import SettingsScreen from '@screens/SettingsScreen';
+import { isOnboardingCompleted } from '@utils/storage';
 
 SplashScreen.preventAutoHideAsync();
 
 const Stack = createNativeStackNavigator();
 
-function ThemedStatusBar() {
-  const { isDark } = useTheme();
-  return <StatusBar style={isDark ? 'light' : 'light'} />;
-}
+function AppNavigator() {
+  const { isDark, colors } = useTheme();
+  const [initialRoute] = useState(() =>
+    isOnboardingCompleted() ? 'Home' : 'Onboarding'
+  );
 
-function RootStack() {
-  const [initialRoute, setInitialRoute] = useState(null);
-
-  useEffect(() => {
-    const checkOnboarding = () => {
-      const completed = isOnboardingCompleted();
-      setInitialRoute(completed ? 'Home' : 'Onboarding');
+  const navigationTheme = useMemo(() => {
+    const base = isDark ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: colors.primary,
+        background: colors.background,
+        card: colors.surface,
+        text: colors.text,
+        border: colors.border,
+      },
     };
-    checkOnboarding();
-  }, []);
-
-  if (!initialRoute) return null; // Or a splash screen
+  }, [isDark, colors]);
 
   return (
-    <Stack.Navigator
-      screenOptions={{ headerShown: false }}
-      initialRouteName={initialRoute}
-    >
-      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-      <Stack.Screen name="Home" component={HomeScreen} />
-    </Stack.Navigator>
+    <NavigationContainer theme={navigationTheme}>
+      <Stack.Navigator
+        screenOptions={{ headerShown: false }}
+        initialRouteName={initialRoute}
+      >
+        <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen
+          name="Settings"
+          component={SettingsScreen}
+          options={{ presentation: 'modal' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
 export default function App() {
-  const [appIsReady, setAppIsReady] = useState(false);
-
-  useEffect(() => {
-    async function prepare() {
-      try {
-        await Font.loadAsync({
-          'Montserrat-Black': require('./assets/fonts/montserrat/Montserrat-Black.ttf'),
-          'Montserrat-BlackItalic': require('./assets/fonts/montserrat/Montserrat-BlackItalic.ttf'),
-          'Montserrat-Bold': require('./assets/fonts/montserrat/Montserrat-Bold.ttf'),
-          'Montserrat-BoldItalic': require('./assets/fonts/montserrat/Montserrat-BoldItalic.ttf'),
-          'Montserrat-ExtraBold': require('./assets/fonts/montserrat/Montserrat-ExtraBold.ttf'),
-          'Montserrat-ExtraBoldItalic': require('./assets/fonts/montserrat/Montserrat-ExtraBoldItalic.ttf'),
-          'Montserrat-ExtraLight': require('./assets/fonts/montserrat/Montserrat-ExtraLight.ttf'),
-          'Montserrat-ExtraLightItalic': require('./assets/fonts/montserrat/Montserrat-ExtraLightItalic.ttf'),
-          'Montserrat-Italic': require('./assets/fonts/montserrat/Montserrat-Italic.ttf'),
-          'Montserrat-Light': require('./assets/fonts/montserrat/Montserrat-Light.ttf'),
-          'Montserrat-LightItalic': require('./assets/fonts/montserrat/Montserrat-LightItalic.ttf'),
-          'Montserrat-Medium': require('./assets/fonts/montserrat/Montserrat-Medium.ttf'),
-          'Montserrat-MediumItalic': require('./assets/fonts/montserrat/Montserrat-MediumItalic.ttf'),
-          'Montserrat-Regular': require('./assets/fonts/montserrat/Montserrat-Regular.ttf'),
-          'Montserrat-SemiBold': require('./assets/fonts/montserrat/Montserrat-SemiBold.ttf'),
-          'Montserrat-SemiBoldItalic': require('./assets/fonts/montserrat/Montserrat-SemiBoldItalic.ttf'),
-          'Montserrat-Thin': require('./assets/fonts/montserrat/Montserrat-Thin.ttf'),
-          'Montserrat-ThinItalic': require('./assets/fonts/montserrat/Montserrat-ThinItalic.ttf'),
-        });
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-      } catch (e) {
-        console.warn(e);
-      } finally {
-        setAppIsReady(true);
-      }
-    }
-
-    prepare();
+  const onLayoutRootView = useCallback(() => {
+    SplashScreen.hideAsync();
   }, []);
 
-  const onLayoutRootView = useCallback(async () => {
-    if (appIsReady) {
-      await SplashScreen.hideAsync();
-    }
-  }, [appIsReady]);
-
-  if (!appIsReady) {
-    return null;
-  }
-
   return (
-    <GestureHandlerRootView style={{ flex: 1 }} onLayout={onLayoutRootView}>
+    <GestureHandlerRootView style={styles.root} onLayout={onLayoutRootView}>
       <ThemeProvider>
         <SafeAreaProvider>
-          <QueryProvider>
-            <BottomSheetModalProvider>
-              <ThemedStatusBar />
-              <NavigationContainer>
-                <RootStack />
-              </NavigationContainer>
-            </BottomSheetModalProvider>
-          </QueryProvider>
+          <BottomSheetModalProvider>
+            <AppNavigator />
+          </BottomSheetModalProvider>
         </SafeAreaProvider>
       </ThemeProvider>
       <Toast />
     </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});

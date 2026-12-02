@@ -1,6 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useMemo } from 'react';
-import { View, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import React, { memo } from 'react';
+import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { useTheme } from '../context/ThemeContext';
 
@@ -12,52 +12,59 @@ const SearchBar = ({
   style,
   InputComponent = TextInput,
 }) => {
-  const theme = useTheme();
-
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        container: {
-          flexDirection: 'row',
-          alignItems: 'center',
-          backgroundColor: theme.colors.surface,
-          borderRadius: theme.spacing.s,
-          paddingHorizontal: theme.spacing.s,
-          height: 48,
-          borderWidth: 1,
-          borderColor: theme.colors.disabled,
-        },
-        input: {
-          flex: 1,
-          marginLeft: theme.spacing.s,
-          color: theme.colors.text,
-          fontSize: theme.typography.sizes.body,
-        },
-      }),
-    [theme]
-  );
+  const { colors, spacing, typography } = useTheme();
 
   return (
-    <View style={[styles.container, style]}>
-      <Ionicons name="search" size={20} color={theme.colors.placeholder} />
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.surface,
+          borderRadius: spacing.s,
+          paddingHorizontal: spacing.s,
+          borderColor: colors.disabled,
+        },
+        style,
+      ]}
+    >
+      <Ionicons name="search" size={20} color={colors.placeholder} />
       <InputComponent
-        style={styles.input}
+        style={[
+          styles.input,
+          {
+            marginLeft: spacing.s,
+            color: colors.text,
+            fontSize: typography.sizes.body,
+          },
+        ]}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder || 'Search...'}
-        placeholderTextColor={theme.colors.placeholder}
+        placeholderTextColor={colors.placeholder}
       />
       {value?.length > 0 && (
-        <TouchableOpacity onPress={onClear}>
-          <Ionicons
-            name="close-circle"
-            size={20}
-            color={theme.colors.placeholder}
-          />
+        <TouchableOpacity
+          onPress={onClear}
+          accessibilityRole="button"
+          accessibilityLabel="Clear search"
+        >
+          <Ionicons name="close-circle" size={20} color={colors.placeholder} />
         </TouchableOpacity>
       )}
     </View>
   );
 };
 
-export default SearchBar;
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 48,
+    borderWidth: 1,
+  },
+  input: {
+    flex: 1,
+  },
+});
+
+export default memo(SearchBar);

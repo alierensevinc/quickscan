@@ -1,30 +1,40 @@
 const lightPalette = {
-  primary: '#3b5998', // Palet: En koyu mavi
-  secondary: '#8b9dc3', // Palet: Orta mavi
-  background: '#f7f7f7', // Palet: Kırık beyaz
-  surface: '#ffffff', // Palet: Tam beyaz
-  error: '#B00020', // (Paletinizde kırmızı yok, standart hata rengi korundu)
-  text: '#000000', // Okunabilirlik için siyah
+  primary: '#3b5998',
+  secondary: '#8b9dc3',
+  background: '#f2f2f7',
+  surface: '#ffffff',
+  border: 'rgba(0, 0, 0, 0.1)',
+  error: '#B00020',
+  destructive: '#ff3b30',
+  warning: '#b45309',
+  warningBg: 'rgba(245, 158, 11, 0.14)',
+  text: '#000000',
   onBackground: '#000000',
   onSurface: '#000000',
-  disabled: 'rgba(0, 0, 0, 0.38)',
+  cameraBg: '#000000',
+  disabled: 'rgba(0, 0, 0, 0.28)',
   placeholder: 'rgba(0, 0, 0, 0.54)',
   backdrop: 'rgba(0, 0, 0, 0.5)',
   notification: '#f50057',
 };
 
 const darkPalette = {
-  primary: '#8b9dc3', // Palet: Orta mavi (Siyah zemin üstünde parlar)
-  secondary: '#dfe3ee', // Palet: En açık mavi (Vurgular için)
-  background: '#121212', // Standart Dark Mode arka planı (Göz yormaması için)
-  surface: '#1E1E1E', // Standart Dark Mode kart rengi
-  error: '#CF6679', // Standart Dark Mode hata rengi
-  text: '#ffffff', // Palet: Tam beyaz
+  primary: '#7da0e6',
+  secondary: '#dfe3ee',
+  background: '#000000',
+  surface: '#1c1c1e',
+  border: 'rgba(255, 255, 255, 0.12)',
+  error: '#ff6b6b',
+  destructive: '#ff453a',
+  warning: '#fbbf24',
+  warningBg: 'rgba(251, 191, 36, 0.16)',
+  text: '#ffffff',
   onBackground: '#ffffff',
   onSurface: '#ffffff',
-  disabled: 'rgba(255, 255, 255, 0.38)',
-  placeholder: 'rgba(255, 255, 255, 0.54)',
-  backdrop: 'rgba(0, 0, 0, 0.5)',
+  cameraBg: '#000000',
+  disabled: 'rgba(255, 255, 255, 0.28)',
+  placeholder: 'rgba(255, 255, 255, 0.58)',
+  backdrop: 'rgba(0, 0, 0, 0.65)',
   notification: '#ff80ab',
 };
 
@@ -47,20 +57,10 @@ const typeSizes = {
 };
 
 const typeWeights = {
-  regular: 'normal',
+  regular: '400',
   medium: '500',
-  bold: 'bold',
-};
-
-const fonts = {
-  thin: 'Montserrat-Thin',
-  light: 'Montserrat-Light',
-  regular: 'Montserrat-Regular',
-  medium: 'Montserrat-Medium',
-  semiBold: 'Montserrat-SemiBold',
-  bold: 'Montserrat-Bold',
-  extraBold: 'Montserrat-ExtraBold',
-  black: 'Montserrat-Black',
+  semiBold: '600',
+  bold: '700',
 };
 
 export const lightTheme = {
@@ -69,7 +69,6 @@ export const lightTheme = {
   typography: {
     sizes: typeSizes,
     weights: typeWeights,
-    fonts,
   },
   dark: false,
 };
@@ -80,10 +79,8 @@ export const darkTheme = {
   typography: {
     sizes: typeSizes,
     weights: typeWeights,
-    fonts,
   },
   dark: true,
 };
 
-const defaultTheme = lightTheme;
-export default defaultTheme;
+export default lightTheme;

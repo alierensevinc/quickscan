@@ -20,13 +20,14 @@ module.exports = function (api) {
             '@assets': './assets',
             '@components': './src/components',
             '@context': './src/context',
-            '@i18n': './src/i18n',
+            '@hooks': './src/hooks',
             '@screens': './src/screens',
             '@theme': './src/theme',
+            '@utils': './src/utils',
           },
         },
       ],
-      'react-native-reanimated/plugin',
+      'react-native-worklets/plugin',
     ],
   };
 };

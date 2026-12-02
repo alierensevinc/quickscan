@@ -1,15 +1,38 @@
-import { createContext, useContext, useState, useMemo } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
+import { useColorScheme } from 'react-native';
 
-import { lightTheme, darkTheme } from '../theme';
+import { darkTheme, lightTheme } from '../theme';
+import {
+  getThemePreference,
+  setThemePreference as persistThemePreference,
+} from '../utils/storage';
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(undefined);
 
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(false);
+  const systemColorScheme = useColorScheme();
+  const [themePreference, setThemePreferenceState] = useState(() =>
+    getThemePreference()
+  );
 
-  const toggleTheme = () => {
-    setIsDark((prev) => !prev);
-  };
+  const setThemePreference = useCallback((nextPreference) => {
+    setThemePreferenceState(nextPreference);
+    persistThemePreference(nextPreference);
+  }, []);
+
+  const isDark =
+    themePreference === 'dark' ||
+    (themePreference === 'system' && systemColorScheme === 'dark');
+
+  const toggleTheme = useCallback(() => {
+    setThemePreference(isDark ? 'light' : 'dark');
+  }, [isDark, setThemePreference]);
 
   const theme = isDark ? darkTheme : lightTheme;
 
@@ -17,23 +40,20 @@ export const ThemeProvider = ({ children }) => {
     () => ({
       theme,
       isDark,
+      themePreference,
+      setThemePreference,
       toggleTheme,
       colors: theme.colors,
       spacing: theme.spacing,
       typography: theme.typography,
-      setTheme: () => {},
     }),
-    [theme, isDark]
+    [theme, isDark, themePreference, setThemePreference, toggleTheme]
   );
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 };
-// Correction: I should import lightTheme and darkTheme named exports or just use the logic I defined in index.js
-// Let's re-verify the export from index.js.
-// I exported lightTheme and darkTheme as named exports, and defaultTheme as lightTheme.
-// I will fix imports in next line.
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
