@@ -122,7 +122,7 @@ export default function HomeScreen() {
   const snapPoints = useMemo(() => ['34%', '56%'], []);
 
   useEffect(() => {
-    if (permission && (permission.granted || !permission.canAskAgain)) {
+    if (permission && permission.status !== 'undetermined') {
       startAdFlow();
     }
   }, [permission, startAdFlow]);

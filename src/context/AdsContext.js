@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { AppState, Platform } from 'react-native';
+import { AppState, InteractionManager, Platform } from 'react-native';
 import mobileAds, {
   AdsConsent,
   AdsConsentPrivacyOptionsRequirementStatus,
@@ -20,7 +20,14 @@ import { USE_TEST_ADS } from '../config/ads';
 
 const AdsContext = createContext(undefined);
 
+const MAX_ATT_ATTEMPTS = 3;
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const waitForInteractions = () =>
+  new Promise((resolve) => {
+    InteractionManager.runAfterInteractions(() => resolve());
+  });
 
 const waitForActiveAppState = () => {
   if (AppState.currentState === 'active') {
@@ -51,40 +58,35 @@ export const AdsProvider = ({ children }) => {
   }, []);
 
   /**
-   * Starts UMP GDPR consent -> iOS ATT -> Mobile Ads SDK initialization.
-   * Called from HomeScreen after onboarding and camera permission have settled,
-   * preventing iOS from silently suppressing ATT when two system dialogs overlap
-   * or when the app is not yet in the active foreground state.
+   * Starts iOS ATT -> UMP GDPR consent -> Mobile Ads SDK initialization.
+   * ATT always runs first (before any AdMob / UMP network or measurement call)
+   * and is never gated on UMP result, ensuring Apple's App Tracking Transparency
+   * dialog reliably appears on fresh installs across iOS and iPadOS.
    */
   const startAdFlow = useCallback(async () => {
     if (hasStartedRef.current) return;
     hasStartedRef.current = true;
 
     await waitForActiveAppState();
-    await wait(700);
+    await waitForInteractions();
+    await wait(900);
 
-    let canRequestAds = USE_TEST_ADS;
-
-    // 1. Google UMP (GDPR / EEA & UK consent form when required)
-    try {
-      const consentInfo = await AdsConsent.gatherConsent();
-      syncConsentState(consentInfo);
-      canRequestAds = Boolean(consentInfo?.canRequestAds) || USE_TEST_ADS;
-    } catch {
-      // Allow test ads when offline or before UMP message finishes propagating
-      canRequestAds = USE_TEST_ADS;
-    }
-
-    // 2. iOS App Tracking Transparency (ATT)
+    // 1. iOS App Tracking Transparency (ATT) — must appear before any tracking/ads init
     if (Platform.OS === 'ios') {
       try {
         let { status } = await getTrackingPermissionsAsync();
-        if (status === 'undetermined' && canRequestAds) {
+
+        for (
+          let attempt = 0;
+          attempt < MAX_ATT_ATTEMPTS && status === 'undetermined';
+          attempt += 1
+        ) {
           await waitForActiveAppState();
-          await wait(500);
+          await wait(attempt === 0 ? 300 : 1200);
           const result = await requestTrackingPermissionsAsync();
           status = result.status;
         }
+
         setNonPersonalizedOnly(status !== 'granted');
       } catch {
         setNonPersonalizedOnly(true);
@@ -93,9 +95,26 @@ export const AdsProvider = ({ children }) => {
       setNonPersonalizedOnly(false);
     }
 
+    // 2. Google UMP (GDPR / EEA & UK consent form when required)
+    let canRequestAds = USE_TEST_ADS;
+
+    try {
+      const consentInfo = await AdsConsent.gatherConsent();
+      syncConsentState(consentInfo);
+      canRequestAds = Boolean(consentInfo?.canRequestAds) || USE_TEST_ADS;
+    } catch {
+      try {
+        const cached = await AdsConsent.getConsentInfo();
+        syncConsentState(cached);
+        canRequestAds = Boolean(cached?.canRequestAds) || USE_TEST_ADS;
+      } catch {
+        canRequestAds = USE_TEST_ADS;
+      }
+    }
+
     if (!canRequestAds) return;
 
-    // 3. Initialize Google Mobile Ads SDK
+    // 3. Initialize Google Mobile Ads SDK (only after ATT + UMP complete)
     try {
       await mobileAds().initialize();
       setAdsReady(true);
