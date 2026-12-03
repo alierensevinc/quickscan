@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "buildNumber": "7",
+      "buildNumber": "8",
       "bundleIdentifier": "com.sevincaeren.qrcodescanner",
       "appStoreUrl": "https://apps.apple.com/us/app/quick-scan-safe-qr-scanner/id6758727796",
       "config": {
