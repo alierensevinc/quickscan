@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { AppState, InteractionManager, Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import mobileAds, {
   AdsConsent,
   AdsConsentPrivacyOptionsRequirementStatus,
@@ -24,9 +24,9 @@ const MAX_ATT_ATTEMPTS = 3;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const waitForInteractions = () =>
+const waitForNextFrame = () =>
   new Promise((resolve) => {
-    InteractionManager.runAfterInteractions(() => resolve());
+    requestAnimationFrame(() => resolve());
   });
 
 const waitForActiveAppState = () => {
@@ -68,7 +68,7 @@ export const AdsProvider = ({ children }) => {
     hasStartedRef.current = true;
 
     await waitForActiveAppState();
-    await waitForInteractions();
+    await waitForNextFrame();
     await wait(900);
 
     // 1. iOS App Tracking Transparency (ATT) — must appear before any tracking/ads init
