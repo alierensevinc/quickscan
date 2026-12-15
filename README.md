@@ -1,41 +1,32 @@
-# App Landing Page Template
+# Quick Scan - QR Code Scanner
 
-This project is a template for creating a fast, stylish landing page for your mobile applications. It is built using modern design principles and styled with Tailwind CSS.
+![Quick Scan](assets/icon.png)
 
-## 🚀 Features
+> **Fast, compact QR code scanning for iPhone, with unsafe link alerts, local history and native Dark Mode.**
 
-- **Responsive Design:** Fully compatible with mobile, tablet, and desktop devices.
-- **Fast & Lightweight:** Loads in seconds using Tailwind CSS via CDN.
-- **Ready-to-Use Pages:** Includes Home, Privacy Policy (`privacy-policy.html`), and Terms & Conditions (`terms-and-conditions.html`).
-- **Easy Customization:** Simply replace placeholders like `[APP_NAME]` and `[HERO_TITLE]` to get started immediately.
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/app/id6758727796)
 
-## 🛠️ Setup & Customization
+## Key Features
 
-Follow these steps to use the template:
+- **Camera & photos**: Scan with zoom and flashlight, or decode QR codes directly from your photo library.
+- **Unsafe link alerts**: Warns you before opening HTTP, shortened or suspicious URLs.
+- **Smart actions**: One-tap support for links, Wi-Fi passwords, calls, emails, SMS, Maps and contacts.
+- **Local history & favorites**: Stored on-device with instant search, deduplication, renaming and pinned favorites.
+- **Create & share QR**: Generate custom-named QR codes and share them right from your iPhone.
+- **Native Dark Mode**: Clean interface with System, Light and Dark appearance options.
 
-1. **Download the Files:** Clone this repository or download it as a zip file.
-2. **Update Information:**
-   Open `index.html`, `privacy-policy.html`, and `terms-and-conditions.html` in a text editor (e.g., VS Code).
-   Replace the bracketed placeholders (`[PLACEHOLDER]`) with your app's specific information.
-   
-   *See `template_placeholders.md` for a full list of placeholders to update.*
+## Screenshots
 
-3. **Add Images:**
-   Add your app icon and screenshots to the project folder and update the `src="..."` attributes in the HTML files.
+<p align="center">
+  <img src="assets/screen-1.png" alt="QR code being scanned with an iPhone" width="23%">
+  <img src="assets/screen-2.png" alt="Create QR screen with a custom name" width="23%">
+  <img src="assets/screen-3.png" alt="Actions menu for a saved scan" width="23%">
+  <img src="assets/screen-4.png" alt="Link check before opening a scanned URL" width="23%">
+</p>
 
-## 🌐 Deploying with GitHub Pages
+## Legal & Support
 
-You can host this project for free using GitHub Pages. Regarding your question:
-
-> **Note:** GitHub Pages automatically serves **`index.html`** as the main entry point for your site. The `README.md` file is used only for displaying project information on the GitHub repository page and will not interfere with your live website. Your site will launch correctly using `index.html`.
-
-**Deployment Steps:**
-
-1. Push your project to GitHub.
-2. Go to the **Settings** tab of your repository.
-3. Select **Pages** from the left sidebar.
-4. Under **Build and deployment**, ensure **Source** is set to `Deploy from a branch`.
-5. For **Branch**, select `main` (or `master`) and keep the folder as `/ (root)`.
-6. Click **Save**.
-
-In a few minutes, GitHub will provide you with the live URL for your site (e.g., `https://username.github.io/project-name/`).
+- [Landing Page](index.html)
+- [Privacy Policy](privacy-policy.html)
+- [Terms & Conditions](terms-and-conditions.html)
+- **Contact**: [sevinc.aeren@gmail.com](mailto:sevinc.aeren@gmail.com)
